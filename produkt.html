@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produkt - ATOMSPHERE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    min-height:100vh;
+    background:#020735;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+header{
+    background:#071044;
+    padding:25px;
+    text-align:center;
+    border-bottom:2px solid #526aff;
+}
+header h1{font-size:30px;letter-spacing:3px}
+.back{
+    display:inline-block;
+    margin:25px;
+    padding:12px 20px;
+    color:white;
+    text-decoration:none;
+    background:#152879;
+    border:1px solid #526aff;
+    border-radius:8px;
+}
+.product-detail{
+    max-width:1050px;
+    margin:15px auto 45px;
+    padding:22px;
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    gap:32px;
+    align-items:center;
+    background:#071044;
+    border:1px solid #263879;
+    border-radius:14px;
+}
+.product-detail img{
+    display:block;
+    width:100%;
+    max-height:560px;
+    min-height:300px;
+    object-fit:contain;
+    background:#020735;
+    border-radius:10px;
+}
+.product-info h2{
+    font-size:30px;
+    letter-spacing:1px;
+    margin-bottom:18px;
+}
+.description{
+    color:#c2c9ec;
+    line-height:1.8;
+    font-size:16px;
+    margin-bottom:22px;
+}
+.price{
+    color:#9eafff;
+    font-size:23px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+.add{
+    display:inline-block;
+    background:#263caa;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:14px 20px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+.add:hover{background:#4058d0}
+.cart-info{
+    margin-top:18px;
+    color:#c2c9ec;
+    line-height:1.7;
+}
+.cart-info a{
+    color:white;
+    text-decoration:underline;
+}
+footer{
+    text-align:center;
+    color:#9da9df;
+    padding:24px;
+    font-size:12px;
+}
+footer a{
+    color:white;
+    text-decoration:none;
+    margin-left:12px;
+}
+footer a:hover{text-decoration:underline}
+@media(max-width:700px){
+    .product-detail{
+        grid-template-columns:1fr;
+        margin:10px 12px 30px;
+        padding:15px;
+        gap:22px;
+    }
+    .product-detail img{min-height:220px;max-height:380px}
+    .product-info h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header><h1>ATOMSPHERE</h1></header>
+
+<a href="vegetables.html" class="back">← ZURÜCK ZU VEGETABLES</a>
+
+<main class="product-detail">
+    <img id="productImage" src="" alt="">
+    <section class="product-info">
+        <h2 id="productName">Produkt</h2>
+        <p class="description" id="productDescription"></p>
+        <p class="price">2,50 €</p>
+        <button class="add" id="addButton" type="button">In den Warenkorb</button>
+        <p class="cart-info" id="cartInfo"></p>
+    </section>
+</main>
+
+<footer>
+    © ATOMSPHERE
+    <a href="impressum.html">Impressum</a>
+</footer>
+
+<script>
+"use strict";
+
+const products = [
+    {
+        name: "Spinatpulver",
+        description: "Fein gemahlenes Pulver aus Spinat mit kräftiger grüner Farbe und mild-herbem Gemüsegeschmack. Ideal zum Verfeinern von Smoothies, Suppen, Saucen, Teigen und herzhaften Speisen.",
+        image: "1.jpg"
+    },
+    {
+        name: "Rote Rüben Pulver",
+        description: "Aromatisches Pulver aus roten Rüben mit intensiv roter Farbe und angenehm erdig-süßlichem Geschmack. Zum Einrühren in Suppen, Saucen, Dips, Teige oder selbstgemachte Gemüsegerichte.",
+        image: "2.jpg"
+    },
+    {
+        name: "Karottenpulver",
+        description: "Fein verarbeitetes Karottenpulver mit milder, leicht süßlicher Gemüsenote. Passt in Suppen, Saucen, Pürees, Teige und viele kreative Küchenideen.",
+        image: "3.jpg"
+    },
+    {
+        name: "Zucchinischeiben",
+        description: "Praktische Zucchinischeiben für die vielseitige Küche. Sie eignen sich zum Kochen, für Gemüsepfannen, Suppen und Aufläufe.",
+        image: "4.jpg"
+    },
+    {
+        name: "Rote Rüben Flocken",
+        description: "Rote-Rüben-Flocken mit charakteristischer Farbe und erdig-mildem Aroma. Eine unkomplizierte Zutat für Suppen, Eintöpfe, Gemüsegerichte und kreative Rezepte.",
+        image: "5.jpg"
+    },
+    {
+        name: "Suppengemüse Würfel",
+        description: "Gemüsewürfel als praktische Grundlage für Suppen, Brühen, Eintöpfe und Saucen. Einfach nach Bedarf dosieren und beim Kochen mitgaren.",
+        image: "6.jpg"
+    },
+    {
+        name: "Grüne Bohnen gemahlen",
+        description: "Gemahlene grüne Bohnen als feinere Gemüsezutat für Suppen, Saucen, Füllungen und herzhafte Teige. Lässt sich leicht unter andere Zutaten mischen.",
+        image: "7.jpg"
+    },
+    {
+        name: "Karottenstücke",
+        description: "Karottenstücke mit mild-süßlichem Geschmack für Suppen, Eintöpfe, Gemüsegerichte und Beilagen. Eine vielseitige Zutat für die tägliche Küche.",
+        image: "8.jpg"
+    },
+    {
+        name: "Kürbisflocken",
+        description: "Kürbisflocken mit mildem, leicht nussigem Aroma. Sie passen in Suppen, Eintöpfe, Gemüsepfannen und herzhafte oder kreative Rezeptideen.",
+        image: "9.jpg"
+    },
+    {
+        name: "Weißkrautflocken",
+        description: "Weißkrautflocken mit typischem, mildem Krautaroma. Gut geeignet zum Mitkochen in Suppen, Eintöpfen, Pfannengerichten und Gemüsefüllungen.",
+        image: "10.jpg"
+    },
+    {
+        name: "Buchweizenflocken",
+        description: "Buchweizenflocken mit kräftig-nussigem Geschmack. Vielseitig verwendbar für Brei, Müslis, Backideen und herzhafte Gerichte.",
+        image: "11.jpg"
+    }
+];
+
+const params = new URLSearchParams(window.location.search);
+const productIndex = Number(params.get("id"));
+const product = Number.isInteger(productIndex) ? products[productIndex] : null;
+
+let cart = {};
+
+function loadCart(){
+    try{
+        cart = JSON.parse(localStorage.getItem("atomsphereCart") || "{}") || {};
+    }catch(error){
+        cart = {};
+    }
+}
+
+function saveCart(){
+    localStorage.setItem("atomsphereCart", JSON.stringify(cart));
+}
+
+function updateCartInfo(){
+    const quantity = Object.values(cart).reduce((sum, value) => sum + Number(value || 0), 0);
+    document.getElementById("cartInfo").innerHTML =
+        "Produkte im Warenkorb: <strong>" + quantity +
+        '</strong><br><a href="vegetables.html#warenkorb">Zum Warenkorb</a>';
+}
+
+if(product){
+    document.title = product.name + " - ATOMSPHERE";
+    document.getElementById("productName").textContent = product.name;
+    document.getElementById("productDescription").textContent = product.description;
+    document.getElementById("productImage").src = product.image;
+    document.getElementById("productImage").alt = product.name;
+
+    document.getElementById("addButton").addEventListener("click", function(){
+        loadCart();
+        cart[productIndex] = (Number(cart[productIndex]) || 0) + 1;
+        saveCart();
+        updateCartInfo();
+        this.textContent = "Zum Warenkorb hinzugefügt ✓";
+    });
+}else{
+    document.querySelector(".product-detail").innerHTML =
+        "<section class='product-info'><h2>Produkt nicht gefunden</h2><p><a href='vegetables.html' style='color:white'>Zurück zur Produktübersicht</a></p></section>";
+}
+
+loadCart();
+updateCartInfo();
+</script>
+
+</body>
+</html>
