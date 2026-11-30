@@ -1,111 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Impressum | ATOMSPHERE</title>
-
+<title>Impressum - ATOMSPHERE</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    min-height:100vh;
+    background:#020735;
+    color:white;
+    font-family:Arial,sans-serif;
 }
-
-body {
-    min-height: 100vh;
-    background: #020735;
-    color: white;
-    font-family: Arial, sans-serif;
-    padding: 50px 20px;
+header{
+    background:#071044;
+    padding:25px;
+    text-align:center;
+    border-bottom:2px solid #526aff;
 }
-
-.container {
-    max-width: 800px;
-    margin: auto;
-    padding: 35px;
-    background: #071044;
-    border: 1px solid #526aff;
-    border-radius: 15px;
-    box-shadow: 0 0 25px #152879;
+header h1{
+    font-size:30px;
+    letter-spacing:3px;
 }
-
-h1 {
-    color: white;
-    font-size: 32px;
-    margin-bottom: 30px;
-    text-shadow: 0 0 12px #526aff;
+main{
+    max-width:800px;
+    margin:50px auto;
+    padding:30px;
+    background:#071044;
+    border:1px solid #263879;
+    border-radius:12px;
+    line-height:1.8;
 }
-
-h2 {
-    color: #899cff;
-    font-size: 19px;
-    margin-top: 25px;
-    margin-bottom: 10px;
+h2{
+    margin-bottom:22px;
+    letter-spacing:2px;
 }
-
-p {
-    color: #dce3ff;
-    line-height: 1.8;
-    font-size: 14px;
+p{margin-bottom:12px}
+a.back{
+    display:inline-block;
+    margin:25px;
+    padding:12px 20px;
+    color:white;
+    text-decoration:none;
+    background:#152879;
+    border:1px solid #526aff;
+    border-radius:8px;
 }
-
-a {
-    display: inline-block;
-    margin-top: 30px;
-    color: white;
-    text-decoration: none;
-    border: 1px solid #526aff;
-    padding: 12px 20px;
-    border-radius: 8px;
+footer{
+    text-align:center;
+    color:#9da9df;
+    padding:24px;
+    font-size:12px;
 }
-
-a:hover {
-    background: #152879;
+@media(max-width:600px){
+    main{margin:20px 12px;padding:22px}
 }
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-<h1>IMPRESSUM</h1>
-
-<h2>Angaben gemäß § 5 ECG</h2>
-<p>
-Artur Glowacki<br>
-Seitenstettengasse 5/37<br>
-1010 Wien<br>
-Österreich
-</p>
-
-<h2>Kontakt</h2>
-<p>
-Telefon: <br>
-E-Mail: one594437@gmail.com
-</p>
-
-<h2>Unternehmensangaben</h2>
-<p>
-Handelsgewerbe mit Ausnahme der reglementierten Handelsgewerbe
-</p>
-
-<h2>Haftung für Inhalte</h2>
-<p>
-
-</p>
-
-<h2>Urheberrecht</h2>
-<p>
-
-</p>
-
-<a href="index.html">← Zurück zur Startseite</a>
-
-</div>
-
+<header><h1>ATOMSPHERE</h1></header>
+<a href="index.html" class="back">← HOME</a>
+<main>
+    <h2>IMPRESSUM</h2>
+    <p><strong>Artur Glowacki</strong></p>
+    <p>Seitenstettengasse 5/37<br>1010 Wien</p>
+    <p>Gewerbe: Handelsgewerbe</p>
+    <p>Kontakt: <a href="mailto:one594437@gmail.com" style="color:#ffffff">one594437@gmail.com</a></p>
+</main>
+<footer>© ATOMSPHERE</footer>
 </body>
 </html>
-```
