@@ -4,275 +4,924 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Produkt - ATOMSPHERE</title>
+<title>ATOMSPHERE - Veggies</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:#020735;color:white;font-family:Arial,sans-serif}
-header{background:#071044;padding:25px;text-align:center;border-bottom:2px solid #526aff}
-header h1{font-size:30px;letter-spacing:3px}
-.product-detail{max-width:1120px;margin:28px auto 45px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start;background:#071044;border:1px solid #263879;border-radius:14px}
-.product-visual{position:sticky;top:20px}
-.product-detail img{display:block;width:100%;max-height:560px;min-height:300px;object-fit:contain;background:#020735;border-radius:10px}
-.product-info h2{font-size:30px;letter-spacing:1px;margin-bottom:16px}
-.description{color:#c2c9ec;line-height:1.75;font-size:16px;margin-bottom:18px}
-.price{color:#9eafff;font-size:23px;font-weight:bold;margin:0 0 18px}
-.add{display:inline-block;background:#263caa;color:white;border:0;border-radius:8px;padding:14px 20px;cursor:pointer;font-size:16px;font-weight:bold}
-.add:hover{background:#4058d0}
-.cart-info{margin-top:14px;color:#c2c9ec;line-height:1.6;font-size:14px}
-.shake-note{color:#fff;background:#152879;border:1px solid #526aff;border-radius:8px;padding:13px 15px;margin:0 0 20px;line-height:1.6}
-.details-section{margin-top:25px;padding-top:20px;border-top:1px solid #263879}
-.details-section h3{font-size:18px;margin:0 0 12px;color:#e3e8ff}
-.usage{color:#c2c9ec;line-height:1.7;margin-bottom:8px}
-.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.meta-item{background:#020735;border:1px solid #263879;border-radius:8px;padding:11px}
-.meta-item dt{font-size:12px;color:#9da9df;margin-bottom:5px}
-.meta-item dd{font-size:15px;font-weight:bold;overflow-wrap:anywhere}
-.allergen{color:#ffd9a8;line-height:1.5;margin-top:12px;font-size:14px}
-.nutrition-title{font-size:18px;margin-bottom:8px}
-.nutrition-note{font-size:12px;color:#aeb9e8;line-height:1.5;margin-bottom:10px}
-.nutrition-table{width:100%;border-collapse:collapse;font-size:14px;background:#020735;border-radius:8px;overflow:hidden}
-.nutrition-table th,.nutrition-table td{padding:9px 10px;border-bottom:1px solid #263879;text-align:left}
-.nutrition-table th:last-child,.nutrition-table td:last-child{text-align:right;white-space:nowrap}
-.nutrition-table th{color:#dfe5ff;background:#152879}
-.nutrition-table tr:last-child td{border-bottom:0}
-footer{text-align:center;color:#9da9df;padding:24px;font-size:12px}
-footer a{color:white;text-decoration:none;margin-left:12px}
-footer a:hover{text-decoration:underline}
-.error{max-width:700px;margin:50px auto;padding:24px;background:#071044;border:1px solid #526aff;border-radius:12px;line-height:1.7}
-@media(max-width:760px){.product-detail{grid-template-columns:1fr;margin:12px;padding:15px;gap:22px}.product-visual{position:static}.product-detail img{min-height:220px;max-height:380px}.product-info h2{font-size:25px}.meta-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.meta-grid{grid-template-columns:1fr}.nutrition-table{font-size:13px}.nutrition-table th,.nutrition-table td{padding:8px 7px}}
+
+body{
+    min-height:100vh;
+    background:#020735;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#071044;
+    padding:25px;
+    text-align:center;
+    border-bottom:2px solid #526aff;
+}
+
+header h1{
+    font-size:30px;
+    letter-spacing:3px;
+}
+
+.back{
+    display:inline-block;
+    margin:25px;
+    padding:12px 20px;
+    color:white;
+    text-decoration:none;
+    background:#152879;
+    border:1px solid #526aff;
+    border-radius:8px;
+}
+
+.page-title{
+    text-align:center;
+    margin:20px 0 15px;
+    font-size:30px;
+    letter-spacing:2px;
+    text-shadow:0 0 15px #526aff;
+}
+
+.intro{
+    text-align:center;
+    color:#c2c9ec;
+    margin:0 15px 20px;
+}
+
+/* PRODUKTE */
+
+.products{
+    max-width:1250px;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
+}
+
+.product{
+    background:#071044;
+    border:1px solid #263879;
+    border-radius:12px;
+    overflow:hidden;
+    text-align:center;
+    padding-bottom:15px;
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-5px);
+    border-color:#657dff;
+    box-shadow:0 0 18px #263caa;
+}
+
+.product img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+}
+
+.product-link{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+}
+.product-link:hover h3{
+    color:#b9c5ff;
+    text-decoration:underline;
+}
+
+.product h3{
+    font-size:17px;
+    margin:14px 8px 8px;
+    min-height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.price{
+    font-size:17px;
+    color:#9eafff;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.add{
+    background:#263caa;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:11px 14px;
+    width:calc(100% - 28px);
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.add:hover{
+    background:#4058d0;
+}
+
+/* WARENKORB */
+
+.cart{
+    max-width:1210px;
+    margin:20px auto 40px;
+    padding:22px;
+    background:#071044;
+    border:1px solid #263879;
+    border-radius:14px;
+}
+
+.cart h2{
+    margin-bottom:15px;
+}
+
+.empty{
+    color:#c2c9ec;
+    padding:12px 0;
+}
+
+.cart-row{
+    display:grid;
+    grid-template-columns:1fr auto auto auto;
+    gap:14px;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #263879;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.qty button,.remove,.secondary{
+    background:#152879;
+    color:white;
+    border:1px solid #526aff;
+    border-radius:6px;
+    padding:7px 10px;
+    cursor:pointer;
+}
+
+.remove{
+    color:#ffc1c8;
+    border-color:#9b4356;
+    background:transparent;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-size:20px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.checkout{
+    background:#16834f;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:14px 20px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.checkout:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.note{
+    font-size:12px;
+    color:#c2c9ec;
+    line-height:1.5;
+    margin-top:13px;
+}
+
+/* BESTELLFORMULAR */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:5;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal.open{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.modal-box{
+    background:#071044;
+    border:1px solid #526aff;
+    border-radius:14px;
+    padding:24px;
+    width:min(650px,100%);
+    margin:25px auto;
+}
+
+.modal-box h2{
+    margin-bottom:8px;
+}
+
+.modal-box>p{
+    color:#c2c9ec;
+    margin-bottom:18px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+label{
+    display:block;
+    color:#c2c9ec;
+    font-size:13px;
+}
+
+input,textarea{
+    width:100%;
+    margin-top:6px;
+    padding:12px;
+    border-radius:7px;
+    border:1px solid #526aff;
+    background:#020735;
+    color:white;
+    font:inherit;
+}
+
+textarea{
+    min-height:75px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.form-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+#result{
+    display:none;
+    margin-top:18px;
+    padding:15px;
+    border:1px solid #25865a;
+    border-radius:9px;
+    background:#0b382d;
+    line-height:1.6;
+}
+
+footer{
+    text-align:center;
+    color:#9da9df;
+    padding:24px;
+    font-size:12px;
+}
+
+footer a{
+    color:#ffffff;
+    text-decoration:none;
+    margin-left:12px;
+}
+
+footer a:hover, footer a:focus{
+    text-decoration:underline;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+    .products{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .products{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+        padding:12px;
+    }
+
+    .product img{
+        height:140px;
+    }
+
+    .product-link{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+}
+.product-link:hover h3{
+    color:#b9c5ff;
+    text-decoration:underline;
+}
+
+.product h3{
+        font-size:14px;
+    }
+
+    .cart-row{
+        grid-template-columns:1fr auto;
+        gap:8px;
+    }
+
+    .qty{
+        grid-column:1;
+    }
+
+    .line-price{
+        grid-column:2;
+        grid-row:1;
+    }
+
+    .remove{
+        grid-column:2;
+        grid-row:2;
+        justify-self:end;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+}
+
+@media print{
+    body{background:white;color:black}
+    .no-print,header,.back,.page-title,.intro,
+    .products,.cart,footer{
+        display:none!important;
+    }
+
+    .modal{
+        display:block;
+        position:static;
+        background:white;
+        padding:0;
+    }
+
+    .modal-box{
+        background:white;
+        color:black;
+        border:0;
+        margin:0;
+    }
+
+    .modal-box p,label{
+        color:black!important;
+    }
+
+    #result{
+        display:block;
+        background:white;
+        color:black;
+        border:1px solid #777;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><h1>ATOMSPHERE</h1></header>
 
-<main class="product-detail" id="productDetail">
-    <div class="product-visual">
-        <img id="productImage" src="" alt="">
-    </div>
-    <section class="product-info">
-        <h2 id="productName">Produkt</h2>
-        <p class="description" id="productDescription"></p>
-        <p class="shake-note" id="powderInstruction" hidden>5 g Pulver in 350 ml Wasser hinzufügen, shaken und genießen.</p>
+<header>
+    <h1>ATOMSPHERE</h1>
+</header>
+
+<a href="index.html" class="back">← HOME</a>
+
+<h2 class="page-title">VEGETABLES</h2>
+
+<p class="intro">
+    Klicke auf ein Produkt für Foto und Beschreibung. Füge es direkt zum Warenkorb hinzu.
+</p>
+
+<!-- PRODUKTE -->
+
+<div class="products">
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=0">
+<img src="1.jpg" alt="Spinatpulver">
+        <h3>Spinatpulver</h3>
         <p class="price">2,50 €</p>
-        <button class="add" id="addButton" type="button">In den Warenkorb</button>
-        <p class="cart-info" id="cartInfo" aria-live="polite"></p>
+</a>
+        <button class="add" onclick="addToCart(0)">In den Warenkorb</button>
+    </div>
 
-        <section class="details-section">
-            <h3>Anwendung</h3>
-            <p class="usage" id="productUsage"></p>
-        </section>
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=1">
+<img src="2.jpg" alt="Rote Rüben Pulver">
+        <h3>Rote Rüben Pulver</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(1)">In den Warenkorb</button>
+    </div>
 
-        <section class="details-section">
-            <h3>Produktangaben</h3>
-            <dl class="meta-grid">
-                <div class="meta-item"><dt>Nettofüllmenge</dt><dd id="netWeight"></dd></div>
-                <div class="meta-item"><dt>Mindestens haltbar bis</dt><dd id="bestBefore"></dd></div>
-                <div class="meta-item"><dt>Chargennummer</dt><dd id="batchNumber"></dd></div>
-            </dl>
-            <p class="allergen" id="allergenInfo"></p>
-        </section>
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=2">
+<img src="3.jpg" alt="Karottenpulver">
+        <h3>Karottenpulver</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(2)">In den Warenkorb</button>
+    </div>
 
-        <section class="details-section">
-            <h3 class="nutrition-title">Nährwertangaben</h3>
-            <p class="nutrition-note">Durchschnittliche Richtwerte je 100 g (Trockenprodukt). Die tatsächlichen Werte können je nach Rohware und Verarbeitung abweichen. Die Angaben sind keine Laboranalyse dieser konkreten Charge.</p>
-            <table class="nutrition-table">
-                <thead><tr><th>Nährwert</th><th>je 100 g</th></tr></thead>
-                <tbody id="nutritionBody"></tbody>
-            </table>
-        </section>
-    </section>
-</main>
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=3">
+<img src="4.jpg" alt="Zucchinischeiben">
+        <h3>Zucchinischeiben</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(3)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=4">
+<img src="5.jpg" alt="Rote Rüben Flocken">
+        <h3>Rote Rüben Flocken</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(4)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=5">
+<img src="6.jpg" alt="Suppengemüse Würfel">
+        <h3>Suppengemüse Würfel</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(5)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=6">
+<img src="7.jpg" alt="Grüne Bohnen gemahlen">
+        <h3>Grüne Bohnen gemahlen</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(6)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=7">
+<img src="8.jpg" alt="Karottenstücke">
+        <h3>Karottenstücke</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(7)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=8">
+<img src="9.jpg" alt="Kürbisflocken">
+        <h3>Kürbisflocken</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(8)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=9">
+<img src="10.jpg" alt="Weißkrautflocken">
+        <h3>Weißkrautflocken</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(9)">In den Warenkorb</button>
+    </div>
+
+    <div class="product">
+        <a class="product-link" href="produkt.html?id=10">
+<img src="11.jpg" alt="Buchweizenflocken">
+        <h3>Buchweizenflocken</h3>
+        <p class="price">2,50 €</p>
+</a>
+        <button class="add" onclick="addToCart(10)">In den Warenkorb</button>
+    </div>
+
+</div>
+
+<!-- WARENKORB -->
+
+<section class="cart" id="warenkorb">
+
+    <h2>🛒 Dein Warenkorb</h2>
+
+    <div id="cartItems" class="empty">
+        Dein Warenkorb ist noch leer.
+    </div>
+
+    <div class="total">
+        <span>Gesamtbetrag</span>
+        <span id="cartTotal">0,00 €</span>
+    </div>
+
+    <button class="checkout" id="checkoutButton"
+        onclick="openCheckout()" disabled>
+        Kostenpflichtig bestellen
+    </button>
+
+    <p class="note">
+        Du kannst Mengen ändern und Produkte entfernen. Bitte prüfe deine Angaben vor dem Absenden.
+    </p>
+
+</section>
+
+<!-- BESTELLFORMULAR -->
+
+<div class="modal" id="checkoutModal">
+
+    <div class="modal-box">
+
+        <h2>Bestellung abschließen</h2>
+
+        <p>Bitte gib deine Kontaktdaten und Rechnungsadresse ein.</p>
+
+        <form id="checkoutForm">
+
+            <div class="form-grid">
+
+                <label>
+                    Vorname *
+                    <input name="firstName" autocomplete="given-name" required>
+                </label>
+
+                <label>
+                    Nachname *
+                    <input name="lastName" autocomplete="family-name" required>
+                </label>
+
+                <label>
+                    E-Mail-Adresse *
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+
+                <label>
+                    Telefon (optional)
+                    <input name="phone" type="tel" autocomplete="tel">
+                </label>
+
+                <label class="full">
+                    Straße und Hausnummer *
+                    <input name="address" autocomplete="street-address" required>
+                </label>
+
+                <label>
+                    PLZ *
+                    <input name="postalCode" autocomplete="postal-code" required>
+                </label>
+
+                <label>
+                    Ort *
+                    <input name="city" autocomplete="address-level2" required>
+                </label>
+
+                <label class="full">
+                    Nachricht (optional)
+                    <textarea name="notes"></textarea>
+                </label>
+
+            </div>
+
+            <!-- SPAM-SCHUTZ -->
+
+            <label style="position:absolute;left:-10000px" aria-hidden="true">
+                Website
+                <input name="website" tabindex="-1" autocomplete="off">
+            </label>
+
+            <div class="form-actions no-print">
+
+                <button class="checkout" type="submit" id="sendOrderButton">
+                    Bestellung verbindlich senden
+                </button>
+
+                <button class="secondary" type="button"
+                    onclick="closeCheckout()">
+                    Abbrechen
+                </button>
+
+            </div>
+
+        </form>
+
+        <div id="result">
+
+            <h3>Bestellung</h3>
+
+            <p id="orderStatus" role="status" aria-live="polite"></p>
+
+            <div class="form-actions no-print">
+                <button class="secondary" type="button" onclick="closeCheckout()">
+                    Schließen
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VERSTECKTER RAHMEN FÜR DIE BESTELLÜBERMITTLUNG -->
+
+<iframe name="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
 
 <footer>© ATOMSPHERE <a href="impressum.html">Impressum</a></footer>
 
 <script>
 "use strict";
 
-const bestBeforeDate = "30.11.2027";
+// BESTELL-ENDPUNKT
+const ORDER_ENDPOINT =
+"https://script.google.com/macros/s/AKfycbzsIBgxhFHTsizMgM7abtCIkeYoUtZ3GWgb7wAK8oEC-A49kefY9vlWNzq8UN-_S4sBvQ/exec";
 
-// Nährwerte sind Vergleichs-/Richtwerte aus veröffentlichten Daten zu getrockneten Produkten.
-// Die Werte für diese konkrete Ware müssen vor einer verbindlichen Kennzeichnung bestätigt werden.
+// PRODUKTE
+
 const products = [
-    {
-        name: "Spinatpulver",
-        description: "Fein gemahlenes Pulver aus Spinat mit kräftiger grüner Farbe und mild-herbem Gemüsegeschmack. Ideal zum Verfeinern von Smoothies, Suppen, Saucen, Teigen und herzhaften Speisen.",
-        image: "1.jpg", type: "powder", weight: "50 g",
-        usage: "Das Pulver eignet sich außerdem zum Verfeinern von Smoothies, Suppen und Saucen.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "889 kJ / 211 kcal"], ["Fett", "6,9 g"], ["davon gesättigte Fettsäuren", "0,9 g"],
-            ["Kohlenhydrate", "14,0 g"], ["davon Zucker", "13,0 g"], ["Ballaststoffe", "18,0 g"], ["Eiweiß", "24,0 g"], ["Salz", "3,05 g"]
-        ]
-    },
-    {
-        name: "Rote Rüben Pulver",
-        description: "Aromatisches Pulver aus roten Rüben mit intensiv roter Farbe und angenehm erdig-süßlichem Geschmack. Zum Einrühren in Suppen, Saucen, Dips, Teige oder selbstgemachte Gemüsegerichte.",
-        image: "2.jpg", type: "powder", weight: "50 g",
-        usage: "Alternativ zum Färben und Verfeinern von Suppen, Saucen, Dips und Teigen verwenden.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.428 kJ / 341 kcal"], ["Fett", "0,18 g"], ["davon gesättigte Fettsäuren", "0,10 g"],
-            ["Kohlenhydrate", "74,51 g"], ["davon Zucker", "36,60 g"], ["Ballaststoffe", "nicht ausgewiesen"], ["Eiweiß", "10,21 g"], ["Salz", "1,95 g"]
-        ]
-    },
-    {
-        name: "Karottenpulver",
-        description: "Fein verarbeitetes Karottenpulver mit milder, leicht süßlicher Gemüsenote. Passt in Suppen, Saucen, Pürees, Teige und viele kreative Küchenideen.",
-        image: "3.jpg", type: "powder", weight: "50 g",
-        usage: "Auch zum Verfeinern von Suppen, Saucen, Pürees und Teigen geeignet.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.402 kJ / 335 kcal"], ["Fett", "1,48 g"], ["davon gesättigte Fettsäuren", "0,24 g"],
-            ["Kohlenhydrate", "78,90 g"], ["davon Zucker", "51,40 g"], ["Ballaststoffe", "8,09 g"], ["Eiweiß", "8,01 g"], ["Salz", "0,68 g"]
-        ]
-    },
-    {
-        name: "Zucchinischeiben",
-        description: "Praktische Zucchinischeiben für die vielseitige Küche. Sie eignen sich zum Kochen, für Gemüsepfannen, Suppen und Aufläufe.",
-        image: "4.jpg", type: "slices", weight: "25 g",
-        usage: "Für Suppen, Gemüsepfannen und Aufläufe verwenden. Vor der Verwendung in kochendem Wasser etwa 5–10 Minuten rehydrieren oder direkt mitgaren.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.205 kJ / 288 kcal"], ["Fett", "2,88 g"], ["davon gesättigte Fettsäuren", "0,60 g"],
-            ["Kohlenhydrate", "59,60 g"], ["davon Zucker", "33,70 g"], ["Ballaststoffe", "9,25 g"], ["Eiweiß", "23,84 g"], ["Salz", "0,16 g"]
-        ]
-    },
-    {
-        name: "Rote Rüben Flocken",
-        description: "Rote-Rüben-Flocken mit charakteristischer Farbe und erdig-mildem Aroma. Eine unkomplizierte Zutat für Suppen, Eintöpfe, Gemüsegerichte und kreative Rezepte.",
-        image: "5.jpg", type: "flakes", weight: "25 g",
-        usage: "Für Suppen, Eintöpfe und Gemüsegerichte verwenden. Zum schnelleren Aufweichen etwa 3–5 Minuten in kochendem Wasser einweichen oder länger in kaltem Wasser quellen lassen.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.428 kJ / 341 kcal"], ["Fett", "0,18 g"], ["davon gesättigte Fettsäuren", "0,10 g"],
-            ["Kohlenhydrate", "74,51 g"], ["davon Zucker", "36,60 g"], ["Ballaststoffe", "nicht ausgewiesen"], ["Eiweiß", "10,21 g"], ["Salz", "1,95 g"]
-        ]
-    },
-    {
-        name: "Suppengemüse Würfel",
-        description: "Gemüsewürfel als praktische Grundlage für Suppen, Brühen, Eintöpfe und Saucen. Einfach nach Bedarf dosieren und beim Kochen mitgaren.",
-        image: "6.jpg", type: "cubes", weight: "25 g",
-        usage: "Als Basis für Suppen, Brühen und Eintöpfe verwenden. In kochendem Wasser etwa 10–15 Minuten rehydrieren und anschließend nach Geschmack würzen.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.384 kJ / 331 kcal"], ["Fett", "1,38 g"], ["davon gesättigte Fettsäuren", "0,22 g"],
-            ["Kohlenhydrate", "75,33 g"], ["davon Zucker", "26,41 g"], ["Ballaststoffe", "17,81 g"], ["Eiweiß", "11,99 g"], ["Salz", "0,70 g"]
-        ]
-    },
-    {
-        name: "Grüne Bohnen gemahlen",
-        description: "Gemahlene grüne Bohnen als feinere Gemüsezutat für Suppen, Saucen, Füllungen und herzhafte Teige. Lässt sich leicht unter andere Zutaten mischen.",
-        image: "7.jpg", type: "powder", weight: "50 g",
-        usage: "Das Pulver kann außerdem in Suppen, Saucen und herzhaften Teigen verwendet werden.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.517 kJ / 363 kcal"], ["Fett", "1,18 g"], ["davon gesättigte Fettsäuren", "0,26 g"],
-            ["Kohlenhydrate", "70,11 g"], ["davon Zucker", "17,86 g"], ["Ballaststoffe", "10,80 g"], ["Eiweiß", "17,87 g"], ["Salz", "0,15 g"]
-        ]
-    },
-    {
-        name: "Karottenstücke",
-        description: "Karottenstücke mit mild-süßlichem Geschmack für Suppen, Eintöpfe, Gemüsegerichte und Beilagen. Eine vielseitige Zutat für die tägliche Küche.",
-        image: "8.jpg", type: "pieces", weight: "50 g",
-        usage: "Für Suppen, Eintöpfe und Beilagen verwenden. In kochendem Wasser etwa 10–15 Minuten rehydrieren oder direkt in Flüssigkeit mitkochen.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.402 kJ / 335 kcal"], ["Fett", "1,48 g"], ["davon gesättigte Fettsäuren", "0,24 g"],
-            ["Kohlenhydrate", "78,90 g"], ["davon Zucker", "51,40 g"], ["Ballaststoffe", "8,09 g"], ["Eiweiß", "8,01 g"], ["Salz", "0,68 g"]
-        ]
-    },
-    {
-        name: "Kürbisflocken",
-        description: "Kürbisflocken mit mildem, leicht nussigem Aroma. Sie passen in Suppen, Eintöpfe, Gemüsepfannen und herzhafte oder kreative Rezeptideen.",
-        image: "9.jpg", type: "flakes", weight: "25 g",
-        usage: "Für Suppen, Eintöpfe und Gemüsepfannen verwenden. Zum Aufweichen einige Minuten in heißer Flüssigkeit ziehen lassen oder direkt mitkochen.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.191 kJ / 285 kcal"], ["Fett", "1,10 g"], ["davon gesättigte Fettsäuren", "0,57 g"],
-            ["Kohlenhydrate", "71,19 g"], ["davon Zucker", "30,23 g"], ["Ballaststoffe", "5,48 g"], ["Eiweiß", "10,95 g"], ["Salz", "0,03 g"]
-        ]
-    },
-    {
-        name: "Weißkrautflocken",
-        description: "Weißkrautflocken mit typischem, mildem Krautaroma. Gut geeignet zum Mitkochen in Suppen, Eintöpfen, Pfannengerichten und Gemüsefüllungen.",
-        image: "10.jpg", type: "flakes", weight: "25 g",
-        usage: "Für Suppen, Eintöpfe und Pfannengerichte verwenden. Vor dem Kochen etwa 3–6 Minuten in heißem Wasser rehydrieren oder ca. 15 Minuten in kaltem Wasser einweichen.",
-        allergen: "Kann Spuren von Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.192 kJ / 285 kcal"], ["Fett", "3,10 g"], ["davon gesättigte Fettsäuren", "1,24 g"],
-            ["Kohlenhydrate", "67,20 g"], ["davon Zucker", "38,30 g"], ["Ballaststoffe", "13,70 g"], ["Eiweiß", "11,90 g"], ["Salz", "0,33 g"]
-        ]
-    },
-    {
-        name: "Buchweizenflocken",
-        description: "Buchweizenflocken mit kräftig-nussigem Geschmack. Vielseitig verwendbar für Brei, Müslis, Backideen und herzhafte Gerichte.",
-        image: "11.jpg", type: "flakes", weight: "100 g",
-        usage: "Als Porridge mit Milch oder Wasser kurz köcheln lassen. Auch für Müslis, zum Backen oder für herzhafte Gerichte geeignet.",
-        allergen: "Kann Spuren von Weizen und Sellerie enthalten.",
-        nutrition: [
-            ["Brennwert", "1.446 kJ / 346 kcal"], ["Fett", "1,7 g"], ["davon gesättigte Fettsäuren", "0,7 g"],
-            ["Kohlenhydrate", "71,0 g"], ["davon Zucker", "0,3 g"], ["Ballaststoffe", "3,7 g"], ["Eiweiß", "9,8 g"], ["Salz", "0,003 g"]
-        ]
-    }
+    "Spinatpulver",
+    "Rote Rüben Pulver",
+    "Karottenpulver",
+    "Zucchinischeiben",
+    "Rote Rüben Flocken",
+    "Suppengemüse Würfel",
+    "Grüne Bohnen gemahlen",
+    "Karottenstücke",
+    "Kürbisflocken",
+    "Weißkrautflocken",
+    "Buchweizenflocken"
 ];
 
-const params = new URLSearchParams(window.location.search);
-const productIndex = Number(params.get("id"));
-const product = Number.isInteger(productIndex) ? products[productIndex] : null;
+const unitPrice = 250; // Cent
 let cart = {};
 
-function loadCart(){
-    try{cart = JSON.parse(localStorage.getItem("atomsphereCart") || "{}") || {};}
-    catch(error){cart = {};}
-}
-function saveCart(){localStorage.setItem("atomsphereCart", JSON.stringify(cart));}
-function updateCartInfo(){
-    const quantity = Object.values(cart).reduce((sum, value) => sum + Number(value || 0), 0);
-    document.getElementById("cartInfo").textContent = "Im Warenkorb gespeichert: " + quantity + " Artikel.";
-}
-function renderNutrition(rows){
-    const body = document.getElementById("nutritionBody");
-    body.replaceChildren();
-    rows.forEach(([label, value]) => {
-        const tr = document.createElement("tr");
-        const th = document.createElement("td");
-        const td = document.createElement("td");
-        th.textContent = label;
-        td.textContent = value;
-        tr.append(th, td);
-        body.appendChild(tr);
-    });
+function loadCart() {
+    try {
+        cart = JSON.parse(localStorage.getItem("atomsphereCart") || "{}") || {};
+    } catch (error) {
+        cart = {};
+    }
 }
 
-if(product){
-    document.title = product.name + " - ATOMSPHERE";
-    document.getElementById("productName").textContent = product.name;
-    document.getElementById("productDescription").textContent = product.description;
-    document.getElementById("productUsage").textContent = product.usage;
-    document.getElementById("productImage").src = product.image;
-    document.getElementById("productImage").alt = product.name;
-    document.getElementById("netWeight").textContent = product.weight;
-    document.getElementById("bestBefore").textContent = bestBeforeDate;
-    document.getElementById("batchNumber").textContent = bestBeforeDate;
-    document.getElementById("allergenInfo").textContent = product.allergen;
-    document.getElementById("powderInstruction").hidden = product.type !== "powder";
-    renderNutrition(product.nutrition);
-
-    document.getElementById("addButton").addEventListener("click", function(){
-        loadCart();
-        cart[productIndex] = (Number(cart[productIndex]) || 0) + 1;
-        saveCart();
-        updateCartInfo();
-        this.textContent = "Zum Warenkorb hinzugefügt ✓";
-    });
-}else{
-    document.getElementById("productDetail").className = "error";
-    document.getElementById("productDetail").textContent = "Produkt nicht gefunden. Bitte prüfe die Produktadresse.";
+function saveCart() {
+    localStorage.setItem("atomsphereCart", JSON.stringify(cart));
 }
+
+const money = cents =>
+    (cents / 100).toLocaleString("de-AT", {
+        style: "currency",
+        currency: "EUR"
+    });
+
+// PRODUKT HINZUFÜGEN
+
+function addToCart(i) {
+    cart[i] = (cart[i] || 0) + 1;
+    saveCart();
+    renderCart();
+}
+
+// MENGE ÄNDERN
+
+function changeQty(i, delta) {
+    cart[i] = (cart[i] || 0) + delta;
+
+    if (cart[i] <= 0) {
+        delete cart[i];
+    }
+
+    saveCart();
+    renderCart();
+}
+
+// WARENKORB ANZEIGEN
+
+function renderCart() {
+
+    const entries = Object.entries(cart);
+
+    const count = entries.reduce(
+        (sum, [, qty]) => sum + qty, 0
+    );
+
+    const total = count * unitPrice;
+
+    document.getElementById("cartTotal").textContent =
+        money(total);
+
+    document.getElementById("checkoutButton").disabled =
+        count === 0;
+
+    const box = document.getElementById("cartItems");
+
+    if (!entries.length) {
+
+        box.className = "empty";
+        box.textContent = "Dein Warenkorb ist noch leer.";
+
+    } else {
+
+        box.className = "";
+
+        box.innerHTML = entries.map(([i, qty]) => `
+            <div class="cart-row">
+
+                <strong>${escapeHtml(products[Number(i)])}</strong>
+
+                <div class="qty">
+                    <button type="button"
+                        onclick="changeQty(${i},-1)">−</button>
+
+                    <span>${qty}</span>
+
+                    <button type="button"
+                        onclick="changeQty(${i},1)">+</button>
+                </div>
+
+                <strong class="line-price">
+                    ${money(qty * unitPrice)}
+                </strong>
+
+                <button type="button" class="remove"
+                    onclick="changeQty(${i},-${qty})">
+                    Entfernen
+                </button>
+
+            </div>
+        `).join("");
+
+    }
+}
+
+// BESTELLFORMULAR ÖFFNEN
+
+function openCheckout() {
+
+    if (Object.keys(cart).length) {
+        document.getElementById("checkoutModal")
+            .classList.add("open");
+    }
+}
+
+// BESTELLFORMULAR SCHLIESSEN
+
+function closeCheckout() {
+
+    document.getElementById("checkoutModal")
+        .classList.remove("open");
+
+}
+
+// HTML-SONDERZEICHEN SCHÜTZEN
+
+function escapeHtml(value) {
+
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+
+}
+
+// BESTELLUNG ÜBERMITTELN
+
+document.getElementById("checkoutForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!Object.keys(cart).length) {
+        alert("Dein Warenkorb ist leer. Bitte wähle zuerst Produkte aus.");
+        return;
+    }
+
+    const form = e.currentTarget;
+
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+
+    // PRODUKTDATEN VORBEREITEN
+
+    const items = Object.entries(cart).map(([index, quantity]) => ({
+        name: products[Number(index)],
+        unit: "Packung",
+        quantity: quantity,
+        unitPrice: unitPrice / 100,
+        lineTotal: (unitPrice * quantity) / 100
+    }));
+
+    const totalCents = items.reduce(
+        (sum, item) => sum + Math.round(item.lineTotal * 100), 0
+    );
+
+    // BESTELLDATEN
+
+    const payload = {
+        firstName: formData.get("firstName"),
+        lastName: formData.get("lastName"),
+        email: formData.get("email"),
+        phone: formData.get("phone") || "",
+        address: formData.get("address"),
+        postalCode: formData.get("postalCode"),
+        city: formData.get("city"),
+        notes: formData.get("notes") || "",
+        website: formData.get("website") || "",
+        items: JSON.stringify(items),
+        total: (totalCents / 100).toFixed(2)
+    };
+
+    // VERSTECKTES FORMULAR ERSTELLEN
+
+    const postForm = document.createElement("form");
+
+    postForm.method = "POST";
+    postForm.action = ORDER_ENDPOINT;
+    postForm.target = "order-frame";
+    postForm.style.display = "none";
+
+    Object.entries(payload).forEach(([key, value]) => {
+
+        const input = document.createElement("input");
+
+        input.type = "hidden";
+        input.name = key;
+        input.value = String(value ?? "");
+
+        postForm.appendChild(input);
+
+    });
+
+    document.body.appendChild(postForm);
+
+    // STATUS ANZEIGEN
+
+    const button = document.getElementById("sendOrderButton");
+    const result = document.getElementById("result");
+    const status = document.getElementById("orderStatus");
+
+    button.disabled = true;
+    button.textContent = "Bestellung wird übermittelt ...";
+
+    result.style.display = "block";
+    form.style.display = "none";
+
+    status.textContent =
+        "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach auf die Bestellbestätigung. Falls keine E-Mail eintrifft, kontaktiere bitte den Shop.";
+
+    // BESTELLUNG ABSENDEN
+
+    postForm.submit();
+
+    // HINWEIS:
+    // Wegen des versteckten iframe kann die tatsächliche
+    // Serverantwort nicht zuverlässig ausgelesen werden.
+
+    window.setTimeout(() => {
+
+        postForm.remove();
+
+        button.disabled = false;
+        button.textContent = "Bestellung verbindlich senden";
+
+    }, 5000);
+
+});
+
+// WARENKORB AUS DEM BROWSER-SPEICHER LADEN
 
 loadCart();
-updateCartInfo();
+renderCart();
+
 </script>
+
 </body>
 </html>
