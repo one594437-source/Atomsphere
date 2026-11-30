@@ -87,6 +87,17 @@ header h1{
     display:block;
 }
 
+.product-link{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+}
+
+.product-link:hover h3{
+    color:#b9c5ff;
+    text-decoration:underline;
+}
+
 .product h3{
     font-size:17px;
     margin:14px 8px 8px;
@@ -283,8 +294,6 @@ textarea{
     line-height:1.6;
 }
 
-/* FOOTER */
-
 footer{
     text-align:center;
     color:#9da9df;
@@ -298,8 +307,7 @@ footer a{
     margin-left:12px;
 }
 
-footer a:hover,
-footer a:focus{
+footer a:hover, footer a:focus{
     text-decoration:underline;
 }
 
@@ -320,6 +328,17 @@ footer a:focus{
 
     .product img{
         height:140px;
+    }
+
+    .product-link{
+        display:block;
+        color:inherit;
+        text-decoration:none;
+    }
+
+    .product-link:hover h3{
+        color:#b9c5ff;
+        text-decoration:underline;
     }
 
     .product h3{
@@ -357,7 +376,6 @@ footer a:focus{
 
 @media print{
     body{background:white;color:black}
-
     .no-print,header,.back,.page-title,.intro,
     .products,.cart,footer{
         display:none!important;
@@ -402,7 +420,7 @@ footer a:focus{
 <h2 class="page-title">VEGETABLES</h2>
 
 <p class="intro">
-    Wähle deine Produkte und füge sie deinem Warenkorb hinzu.
+    Klicke auf ein Produkt für Foto und Beschreibung. Füge es direkt zum Warenkorb hinzu.
 </p>
 
 <!-- PRODUKTE -->
@@ -410,79 +428,101 @@ footer a:focus{
 <div class="products">
 
     <div class="product">
-        <img src="1.jpg" alt="Spinatpulver">
-        <h3>Spinatpulver</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=0">
+            <img src="1.jpg" alt="Spinatpulver">
+            <h3>Spinatpulver</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(0)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="2.jpg" alt="Rote Rüben Pulver">
-        <h3>Rote Rüben Pulver</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=1">
+            <img src="2.jpg" alt="Rote Rüben Pulver">
+            <h3>Rote Rüben Pulver</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(1)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="3.jpg" alt="Karottenpulver">
-        <h3>Karottenpulver</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=2">
+            <img src="3.jpg" alt="Karottenpulver">
+            <h3>Karottenpulver</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(2)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="4.jpg" alt="Zucchinischeiben">
-        <h3>Zucchinischeiben</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=3">
+            <img src="4.jpg" alt="Zucchinischeiben">
+            <h3>Zucchinischeiben</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(3)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="5.jpg" alt="Rote Rüben Flocken">
-        <h3>Rote Rüben Flocken</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=4">
+            <img src="5.jpg" alt="Rote Rüben Flocken">
+            <h3>Rote Rüben Flocken</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(4)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="6.jpg" alt="Suppengemüse Würfel">
-        <h3>Suppengemüse Würfel</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=5">
+            <img src="6.jpg" alt="Suppengemüse Würfel">
+            <h3>Suppengemüse Würfel</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(5)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="7.jpg" alt="Grüne Bohnen gemahlen">
-        <h3>Grüne Bohnen</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=6">
+            <img src="7.jpg" alt="Grüne Bohnen gemahlen">
+            <h3>Grüne Bohnen gemahlen</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(6)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="8.jpg" alt="Karottenstücke">
-        <h3>Karottenstücke</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=7">
+            <img src="8.jpg" alt="Karottenstücke">
+            <h3>Karottenstücke</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(7)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="9.jpg" alt="Kürbisflocken">
-        <h3>Kürbisflocken</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=8">
+            <img src="9.jpg" alt="Kürbisflocken">
+            <h3>Kürbisflocken</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(8)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="10.jpg" alt="Weißkrautflocken">
-        <h3>Weißkrautflocken</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=9">
+            <img src="10.jpg" alt="Weißkrautflocken">
+            <h3>Weißkrautflocken</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(9)">In den Warenkorb</button>
     </div>
 
     <div class="product">
-        <img src="11.jpg" alt="Buchweizenflocken">
-        <h3>Buchweizenflocken</h3>
-        <p class="price">2,50 €</p>
+        <a class="product-link" href="produkt.html?id=10">
+            <img src="11.jpg" alt="Buchweizenflocken">
+            <h3>Buchweizenflocken</h3>
+            <p class="price">2,50 €</p>
+        </a>
         <button class="add" onclick="addToCart(10)">In den Warenkorb</button>
     </div>
 
@@ -615,12 +655,7 @@ footer a:focus{
 
 <iframe name="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
 
-<!-- FOOTER MIT IMPRESSUM -->
-
-<footer>
-    © ATOMSPHERE
-    <a href="impressum.html">Impressum</a>
-</footer>
+<footer>© ATOMSPHERE <a href="impressum.html">Impressum</a></footer>
 
 <script>
 "use strict";
@@ -645,8 +680,20 @@ const products = [
     "Buchweizenflocken"
 ];
 
-const unitPrice = 250;
+const unitPrice = 250; // Cent
 let cart = {};
+
+function loadCart() {
+    try {
+        cart = JSON.parse(localStorage.getItem("atomsphereCart") || "{}") || {};
+    } catch (error) {
+        cart = {};
+    }
+}
+
+function saveCart() {
+    localStorage.setItem("atomsphereCart", JSON.stringify(cart));
+}
 
 const money = cents =>
     (cents / 100).toLocaleString("de-AT", {
@@ -658,6 +705,7 @@ const money = cents =>
 
 function addToCart(i) {
     cart[i] = (cart[i] || 0) + 1;
+    saveCart();
     renderCart();
 }
 
@@ -670,6 +718,7 @@ function changeQty(i, delta) {
         delete cart[i];
     }
 
+    saveCart();
     renderCart();
 }
 
@@ -783,7 +832,7 @@ document.getElementById("checkoutForm")
 
     const formData = new FormData(form);
 
-    // PRODUKTE VORBEREITEN
+    // PRODUKTE FÜR GOOGLE SCRIPT VORBEREITEN
 
     const items = Object.entries(cart).map(([index, quantity]) => ({
         name: products[Number(index)],
@@ -855,8 +904,9 @@ document.getElementById("checkoutForm")
 
     postForm.submit();
 
-    // SERVERANTWORT KANN NICHT ZUVERLÄSSIG
-    // AUS DEM VERSTECKTEN IFRAME GELESEN WERDEN.
+    // HINWEIS:
+    // Wegen des versteckten iframe kann die tatsächliche
+    // Serverantwort nicht zuverlässig ausgelesen werden.
 
     window.setTimeout(() => {
 
@@ -869,8 +919,9 @@ document.getElementById("checkoutForm")
 
 });
 
-// WARENKORB INITIALISIEREN
+// WARENKORB AUS DEM BROWSER-SPEICHER LADEN
 
+loadCart();
 renderCart();
 
 </script>
