@@ -19,7 +19,6 @@ header h1{font-size:30px;letter-spacing:3px}
 .add{display:inline-block;background:#263caa;color:white;border:0;border-radius:8px;padding:14px 20px;cursor:pointer;font-size:16px;font-weight:bold}
 .add:hover{background:#4058d0}
 .cart-info{margin-top:14px;color:#c2c9ec;line-height:1.6;font-size:14px}
-.shake-note{color:#fff;background:#152879;border:1px solid #526aff;border-radius:8px;padding:13px 15px;margin:0 0 20px;line-height:1.6}
 .details-section{margin-top:25px;padding-top:20px;border-top:1px solid #263879}
 .details-section h3{font-size:18px;margin:0 0 12px;color:#e3e8ff}
 .usage{color:#c2c9ec;line-height:1.7;margin-bottom:8px}
@@ -53,7 +52,6 @@ footer a:hover{text-decoration:underline}
     <section class="product-info">
         <h2 id="productName">Produkt</h2>
         <p class="description" id="productDescription"></p>
-        <p class="shake-note" id="powderInstruction" hidden>5 g Pulver in 350 ml Wasser hinzufügen, shaken und genießen.</p>
         <p class="price">2,50 €</p>
         <button class="add" id="addButton" type="button">In den Warenkorb</button>
         <p class="cart-info" id="cartInfo" aria-live="polite"></p>
@@ -93,6 +91,7 @@ const bestBeforeDate = "30.11.2027";
 
 // Nährwerte sind Vergleichs-/Richtwerte aus veröffentlichten Daten zu getrockneten Produkten.
 // Die Werte für diese konkrete Ware müssen vor einer verbindlichen Kennzeichnung bestätigt werden.
+
 const products = [
     {
         name: "Spinatpulver",
@@ -249,14 +248,20 @@ if(product){
     document.title = product.name + " - ATOMSPHERE";
     document.getElementById("productName").textContent = product.name;
     document.getElementById("productDescription").textContent = product.description;
-    document.getElementById("productUsage").textContent = product.usage;
+
+    const powderUsage = product.type === "powder"
+        ? " 5 g Pulver in 350 ml Wasser auflösen, shaken und genießen. Eine Packung ergibt ca. 10 Portionen à 5 g."
+        : "";
+
+    document.getElementById("productUsage").textContent =
+        product.usage + powderUsage;
+
     document.getElementById("productImage").src = product.image;
     document.getElementById("productImage").alt = product.name;
     document.getElementById("netWeight").textContent = product.weight;
     document.getElementById("bestBefore").textContent = bestBeforeDate;
     document.getElementById("batchNumber").textContent = bestBeforeDate;
     document.getElementById("allergenInfo").textContent = product.allergen;
-    document.getElementById("powderInstruction").hidden = product.type !== "powder";
     renderNutrition(product.nutrition);
 
     document.getElementById("addButton").addEventListener("click", function(){
