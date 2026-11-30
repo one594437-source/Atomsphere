@@ -283,11 +283,24 @@ textarea{
     line-height:1.6;
 }
 
+/* FOOTER */
+
 footer{
     text-align:center;
     color:#9da9df;
     padding:24px;
     font-size:12px;
+}
+
+footer a{
+    color:#ffffff;
+    text-decoration:none;
+    margin-left:12px;
+}
+
+footer a:hover,
+footer a:focus{
+    text-decoration:underline;
 }
 
 /* RESPONSIVE */
@@ -344,6 +357,7 @@ footer{
 
 @media print{
     body{background:white;color:black}
+
     .no-print,header,.back,.page-title,.intro,
     .products,.cart,footer{
         display:none!important;
@@ -439,7 +453,7 @@ footer{
 
     <div class="product">
         <img src="7.jpg" alt="Grüne Bohnen gemahlen">
-        <h3>Grüne Bohnen gemahlen</h3>
+        <h3>Grüne Bohnen</h3>
         <p class="price">2,50 €</p>
         <button class="add" onclick="addToCart(6)">In den Warenkorb</button>
     </div>
@@ -601,7 +615,12 @@ footer{
 
 <iframe name="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
 
-<footer>© ATOMSPHERE</footer>
+<!-- FOOTER MIT IMPRESSUM -->
+
+<footer>
+    © ATOMSPHERE
+    <a href="impressum.html">Impressum</a>
+</footer>
 
 <script>
 "use strict";
@@ -626,7 +645,7 @@ const products = [
     "Buchweizenflocken"
 ];
 
-const unitPrice = 250; // Cent
+const unitPrice = 250;
 let cart = {};
 
 const money = cents =>
@@ -764,7 +783,7 @@ document.getElementById("checkoutForm")
 
     const formData = new FormData(form);
 
-    // PRODUKTE FÜR GOOGLE SCRIPT VORBEREITEN
+    // PRODUKTE VORBEREITEN
 
     const items = Object.entries(cart).map(([index, quantity]) => ({
         name: products[Number(index)],
@@ -836,9 +855,8 @@ document.getElementById("checkoutForm")
 
     postForm.submit();
 
-    // HINWEIS:
-    // Wegen des versteckten iframe kann die tatsächliche
-    // Serverantwort nicht zuverlässig ausgelesen werden.
+    // SERVERANTWORT KANN NICHT ZUVERLÄSSIG
+    // AUS DEM VERSTECKTEN IFRAME GELESEN WERDEN.
 
     window.setTimeout(() => {
 
