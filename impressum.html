@@ -1,73 +1,154 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impressum - ATOMSPHERE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f3">
+<title>Impressum – ATOMSPHERE VEGGIES</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --g:#285b3b;
+    --bg:#f7f8f3;
+    --ink:#203126;
+    --muted:#718075;
+    --line:#e6ebe3;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
 body{
     min-height:100vh;
-    background:#020735;
-    color:white;
+    background:var(--bg);
+    color:var(--ink);
     font-family:Arial,sans-serif;
-}
-header{
-    background:#071044;
-    padding:25px;
-    text-align:center;
-    border-bottom:2px solid #526aff;
-}
-header h1{
-    font-size:30px;
-    letter-spacing:3px;
-}
-main{
-    max-width:800px;
-    margin:50px auto;
-    padding:30px;
-    background:#071044;
-    border:1px solid #263879;
-    border-radius:12px;
     line-height:1.8;
 }
+
+.top{
+    background:var(--g);
+    color:white;
+    text-align:center;
+    padding:8px;
+    font-size:12px;
+}
+
+.head{
+    background:white;
+    border-bottom:1px solid var(--line);
+    padding:18px 22px;
+}
+
+.brand{
+    max-width:1120px;
+    margin:auto;
+    display:block;
+    color:var(--g);
+    font-size:22px;
+    font-weight:850;
+    letter-spacing:1.5px;
+    text-decoration:none;
+}
+
+.brand small{
+    display:block;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#829184;
+}
+
+.back{
+    display:block;
+    max-width:800px;
+    margin:26px auto 0;
+    padding:0 18px;
+    color:var(--g);
+    font-weight:700;
+    text-decoration:none;
+}
+
+main{
+    max-width:800px;
+    margin:18px auto 50px;
+    padding:34px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:15px;
+    box-shadow:0 8px 24px #243d2408;
+}
+
 h2{
     margin-bottom:22px;
-    letter-spacing:2px;
+    color:var(--g);
+    letter-spacing:1.5px;
+    font-size:25px;
 }
-p{margin-bottom:12px}
-a.back{
-    display:inline-block;
-    margin:25px;
-    padding:12px 20px;
-    color:white;
-    text-decoration:none;
-    background:#152879;
-    border:1px solid #526aff;
-    border-radius:8px;
+
+p{
+    margin-bottom:12px;
 }
+
+main a{
+    color:var(--g);
+    font-weight:700;
+}
+
 footer{
     text-align:center;
-    color:#9da9df;
+    background:#eef2eb;
+    color:var(--muted);
     padding:24px;
     font-size:12px;
 }
+
 @media(max-width:600px){
-    main{margin:20px 12px;padding:22px}
+    main{
+        margin:16px 12px 35px;
+        padding:23px;
+    }
 }
 </style>
 </head>
+
 <body>
-<header><h1>ATOMSPHERE</h1></header>
-<a href="index.html" class="back">← HOME</a>
+
+<div class="top">ATOMSPHERE VEGGIES · Natürlich gut</div>
+
+<header class="head">
+<a class="brand" href="index.html">
+ATOMSPHERE
+<small>VEGGIES</small>
+</a>
+</header>
+
+<a href="veggies.html" class="back">← Zurück zum Shop</a>
+
 <main>
-    <h2>IMPRESSUM</h2>
-    <p><strong>Artur Glowacki</strong></p>
-    <p>Seitenstettengasse 5/37<br>1010 Wien</p>
-    <p>Gewerbe: Handelsgewerbe</p>
-    <p>Kontakt: <a href="mailto:one594437@gmail.com" style="color:#ffffff">one594437@gmail.com</a></p>
+<h2>IMPRESSUM</h2>
+
+<p><strong>Artur Glowacki</strong></p>
+
+<p>
+Seitenstettengasse 5/37<br>
+1010 Wien
+</p>
+
+<p>Gewerbe: Handelsgewerbe</p>
+
+<p>
+Kontakt:
+<a href="mailto:one594437@gmail.com">
+one594437@gmail.com
+</a>
+</p>
+
 </main>
-<footer>© ATOMSPHERE</footer>
+
+<footer>© ATOMSPHERE VEGGIES</footer>
+
 </body>
 </html>
