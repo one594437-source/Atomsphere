@@ -53,10 +53,10 @@ header{
     display:flex;
     align-items:center;
     gap:26px;
-    min-height:100px;
+    min-height:88px;
 }
 
-/* LOGO – VERGRÖSSERT */
+/* LOGO UND NAVIGATION */
 .brand{
     display:flex;
     align-items:center;
@@ -65,18 +65,10 @@ header{
     flex-shrink:0;
 }
 
-.brand img{
-    display:block;
-    width:75px;
-    height:85px;
-    object-fit:contain;
-    border-radius:5px;
-}
-
 .brand-label{
-    font-size:20px;
+    font-size:17px;
     font-weight:850;
-    letter-spacing:1.2px;
+    letter-spacing:1.1px;
     color:var(--green);
 }
 
@@ -127,6 +119,7 @@ header{
     white-space:nowrap;
 }
 
+/* MITTLERER BEREICH MIT GROSSEM LOGO */
 .hero{
     max-width:1220px;
     margin:28px auto 22px;
@@ -136,12 +129,34 @@ header{
 .hero-inner{
     background:linear-gradient(110deg,#e7f0e3,#f3f5e9 62%,#e8efe2);
     border-radius:20px;
-    padding:44px 48px;
+    padding:38px 28px 42px;
     display:flex;
+    flex-direction:column;
     align-items:center;
-    justify-content:space-between;
-    gap:25px;
+    justify-content:center;
+    gap:12px;
+    text-align:center;
     overflow:hidden;
+}
+
+/* LOGO GROSS UND ZENTRIERT */
+.hero-logo{
+    display:block;
+    width:260px;
+    height:260px;
+    object-fit:contain;
+    margin:0 auto 4px;
+}
+
+.hero-copy{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.hero-copy p{
+    margin-left:auto;
+    margin-right:auto;
 }
 
 .eyebrow{
@@ -174,6 +189,7 @@ header{
     padding:0 30px;
 }
 
+/* PRODUKTE */
 .sectionhead{
     max-width:1220px;
     margin:34px auto 12px;
@@ -289,6 +305,7 @@ header{
 
 .add:hover,.checkout:hover{background:#1d472d}
 
+/* WARENKORB */
 .cart{
     max-width:1176px;
     margin:0 auto 48px;
@@ -371,6 +388,7 @@ header{
     margin-top:13px;
 }
 
+/* BESTELLFORMULAR */
 .modal{
     display:none;
     position:fixed;
@@ -449,6 +467,7 @@ textarea{min-height:75px}
     line-height:1.6;
 }
 
+/* FOOTER */
 footer{
     background:#eef2eb;
     color:#718075;
@@ -463,12 +482,14 @@ footer a{
     margin-left:12px;
 }
 
+/* TABLET */
 @media(max-width:900px){
     .products{grid-template-columns:repeat(3,minmax(0,1fr))}
     .navlinks{display:none}
     .hero-art{font-size:80px}
 }
 
+/* HANDY */
 @media(max-width:620px){
     .nav{
         padding:9px 15px;
@@ -477,12 +498,16 @@ footer a{
         min-height:0;
     }
 
-    .brand img{
-        width:52px;
-        height:60px;
+    .brand-label{font-size:15px}
+
+    .hero-logo{
+        width:190px;
+        height:190px;
     }
 
-    .brand-label{font-size:16px}
+    .hero-inner{
+        padding:27px 18px 30px;
+    }
 
     .search{
         order:3;
@@ -562,7 +587,6 @@ Natürlich gut. Einfach genießen. · ATOMSPHERE VEGGIES
 <nav class="nav">
 
 <a class="brand" href="index.html" aria-label="ATOMSPHERE VEGGIES Startseite">
-    <img src="atomsphere-logo.webp" alt="ATOMSPHERE VEGGIES Logo">
     <span class="brand-label">ATOMSPHERE VEGGIES</span>
 </a>
 
@@ -586,14 +610,18 @@ onclick="document.getElementById('warenkorb').scrollIntoView({behavior:'smooth'}
 </nav>
 </header>
 
+<!-- GROSSES LOGO IN DER MITTE -->
 <section class="hero">
 <div class="hero-inner">
-<div>
-    <div class="eyebrow">ATOMSPHERE VEGGIES</div>
-    <h1>Gemüse. Natürlich vielseitig.</h1>
-    <p>Entdecke praktische Gemüseprodukte für deine Küche – von fein gemahlenen Pulvern bis zu aromatischen Flocken und Stücken.</p>
-</div>
-<div class="hero-art" aria-hidden="true">🥬🥕</div>
+
+    <img class="hero-logo" src="logo.png" alt="ATOMSPHERE Logo">
+
+    <div class="hero-copy">
+        <div class="eyebrow">ATOMSPHERE VEGGIES</div>
+        <h1>Gemüse. Natürlich vielseitig.</h1>
+        <p>Entdecke praktische Gemüseprodukte für deine Küche – von fein gemahlenen Pulvern bis zu aromatischen Flocken und Stücken.</p>
+    </div>
+
 </div>
 </section>
 
@@ -763,6 +791,7 @@ onclick="document.getElementById('warenkorb').scrollIntoView({behavior:'smooth'}
 
 </div>
 
+<!-- WARENKORB -->
 <section class="cart" id="warenkorb">
 <h2>🛒 Dein Warenkorb</h2>
 <div id="cartItems" class="empty">Dein Warenkorb ist noch leer.</div>
@@ -777,6 +806,7 @@ Kostenpflichtig bestellen
 <p class="note">Du kannst Mengen ändern und Produkte entfernen. Bitte prüfe deine Angaben vor dem Absenden.</p>
 </section>
 
+<!-- BESTELLFORMULAR -->
 <div class="modal" id="checkoutModal">
 <div class="modal-box">
 <h2>Bestellung abschließen</h2>
@@ -978,6 +1008,7 @@ function escapeHtml(value) {
     }[c]));
 }
 
+/* PRODUKTSUCHE */
 document.getElementById("productSearch").addEventListener("input", function() {
     const query = this.value.trim().toLocaleLowerCase("de");
     let shown = 0;
@@ -993,6 +1024,7 @@ document.getElementById("productSearch").addEventListener("input", function() {
         shown + " Produkte";
 });
 
+/* BESTELLUNG ABSENDEN */
 document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
