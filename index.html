@@ -57,7 +57,6 @@ header{
     min-height:88px;
 }
 
-/* LOGO */
 .brand{
     display:flex;
     align-items:center;
@@ -120,74 +119,35 @@ header{
     white-space:nowrap;
 }
 
+/* LOGO ALLEIN UND MITTIG */
 .hero{
-    max-width:1220px;
-    margin:28px auto 22px;
-    padding:0 22px;
+    width:100%;
+    margin:25px auto 10px;
+    padding:0 15px;
 }
 
 .hero-inner{
-    background:linear-gradient(110deg,#e7f0e3,#f3f5e9 62%,#e8efe2);
-    border-radius:20px;
-    padding:38px 28px 42px;
     display:flex;
-    flex-direction:column;
-    align-items:center;
     justify-content:center;
-    gap:12px;
+    align-items:center;
     text-align:center;
-    overflow:hidden;
+    background:transparent;
+    border-radius:0;
+    padding:0;
 }
 
 .hero-logo{
     display:block;
-    width:260px;
-    height:260px;
+    width:320px;
+    height:320px;
+    max-width:85vw;
     object-fit:contain;
-    margin:0 auto 4px;
-}
-
-.hero-copy{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-}
-
-.hero-copy p{margin-left:auto;margin-right:auto}
-
-.eyebrow{
-    color:var(--green2);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin-bottom:12px;
-}
-
-.hero h1{
-    font-size:clamp(30px,4vw,48px);
-    line-height:1.08;
-    max-width:560px;
-    color:#23442d;
-    letter-spacing:-1.3px;
-}
-
-.hero p{
-    color:#607365;
-    margin-top:14px;
-    max-width:510px;
-    font-size:15px;
-}
-
-.hero-art{
-    font-size:104px;
-    filter:saturate(.8);
-    padding:0 30px;
+    margin:0 auto;
 }
 
 .sectionhead{
     max-width:1220px;
-    margin:34px auto 12px;
+    margin:20px auto 12px;
     padding:0 22px;
     display:flex;
     justify-content:space-between;
@@ -477,7 +437,6 @@ footer a{
 @media(max-width:900px){
     .products{grid-template-columns:repeat(3,minmax(0,1fr))}
     .navlinks{display:none}
-    .hero-art{font-size:80px}
 }
 
 @media(max-width:620px){
@@ -487,9 +446,18 @@ footer a{
         flex-wrap:wrap;
         min-height:0;
     }
+
     .brand-label{font-size:15px}
-    .hero-logo{width:190px;height:190px}
-    .hero-inner{padding:27px 18px 30px}
+
+    .hero{
+        margin:15px auto 5px;
+        padding:0 10px;
+    }
+
+    .hero-logo{
+        width:230px;
+        height:230px;
+    }
 
     .search{
         order:3;
@@ -502,15 +470,6 @@ footer a{
         padding:10px 13px;
         font-size:12px;
     }
-
-    .hero{
-        margin-top:15px;
-        padding:0 12px;
-    }
-
-    .hero-inner{padding:27px 23px}
-    .hero-art{font-size:54px;padding:0}
-    .hero p{font-size:13px}
 
     .sectionhead{padding:0 14px}
 
@@ -554,7 +513,6 @@ footer a{
     .form-grid{grid-template-columns:1fr}
     .full{grid-column:auto}
     .modal-box{padding:19px}
-    .hero h1{font-size:30px}
 }
 </style>
 </head>
@@ -592,23 +550,19 @@ onclick="document.getElementById('warenkorb').scrollIntoView({behavior:'smooth'}
 </nav>
 </header>
 
+<!-- NUR DAS LOGO, OHNE TEXT -->
 <section class="hero">
-<div class="hero-inner">
-    <img class="hero-logo" src="logo.png" alt="ATOMSPHERE Logo">
-    <div class="hero-copy">
-        <div class="eyebrow">ATOMSPHERE VEGGIES</div>
-        <h1>Gemüse. Natürlich vielseitig.</h1>
-        <p>Entdecke praktische Gemüseprodukte für deine Küche – von fein gemahlenen Pulvern bis zu aromatischen Flocken und Stücken.</p>
+    <div class="hero-inner">
+        <img class="hero-logo" src="logo.png" alt="ATOMSPHERE VEGGIES Logo">
     </div>
-</div>
 </section>
 
 <div class="sectionhead" id="produkte">
-<div>
-    <h2>Unsere Produkte</h2>
-    <p>Entdecke deine neuen Küchenfavoriten.</p>
-</div>
-<span class="count" id="productCount">11 Produkte</span>
+    <div>
+        <h2>Unsere Produkte</h2>
+        <p>Entdecke deine neuen Küchenfavoriten.</p>
+    </div>
+    <span class="count" id="productCount">11 Produkte</span>
 </div>
 
 <div class="products" id="productGrid">
@@ -860,7 +814,6 @@ Abbrechen
 <script>
 "use strict";
 
-// BESTELL-ENDPUNKT – UNVERÄNDERT
 const ORDER_ENDPOINT =
 "https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
 
