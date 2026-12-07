@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8f3">
+<title>ATOMSPHERE VEGGIES – Natürliche Gemüseprodukte</title>
+
+<style>
+:root{
+    --green:#285b3b;
+    --green2:#3e7950;
+    --mint:#eaf2e8;
+    --cream:#f7f8f3;
+    --ink:#203126;
+    --muted:#718075;
+    --line:#e6ebe3;
+    --white:#fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Inter,Arial,sans-serif;
+    line-height:1.5;
+}
+
+a{color:inherit;text-decoration:none}
+
+.topbar{
+    background:var(--green);
+    color:white;
+    text-align:center;
+    padding:8px 14px;
+    font-size:12px;
+    letter-spacing:.3px;
+}
+
+header{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.nav{
+    max-width:1220px;
+    margin:auto;
+    padding:10px 22px;
+    display:flex;
+    align-items:center;
+    gap:26px;
+    min-height:88px;
+}
+
+/* LOGO */
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.brand img{
+    display:block;
+    width:38px;
+    height:38px;
+    object-fit:contain;
+    border-radius:5px;
+}
+
+.brand-label{
+    font-size:17px;
+    font-weight:850;
+    letter-spacing:1.3px;
+    color:var(--green);
+}
+
+.brand-label small{
+    display:block;
+    font-size:9px;
+    letter-spacing:2px;
+    color:#829184;
+    font-weight:700;
+    margin-top:1px;
+}
+
+.navlinks{
+    display:flex;
+    gap:23px;
+    margin-left:20px;
+    font-size:14px;
+    color:#536457;
+}
+
+.navlinks a:hover{color:var(--green2)}
+
+.search{
+    margin-left:auto;
+    max-width:300px;
+    flex:1;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:11px 16px 11px 40px;
+    background:#fafbf8;
+    font-size:14px;
+    outline:none;
+}
+
+.search:before{
+    content:"⌕";
+    position:absolute;
+    left:15px;
+    top:6px;
+    font-size:23px;
+    color:#849287;
+}
+
+.cartjump{
+    border:0;
+    background:var(--green);
+    color:white;
+    border-radius:24px;
+    padding:11px 17px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.hero{
+    max-width:1220px;
+    margin:28px auto 22px;
+    padding:0 22px;
+}
+
+.hero-inner{
+    background:linear-gradient(110deg,#e7f0e3,#f3f5e9 62%,#e8efe2);
+    border-radius:20px;
+    padding:44px 48px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    overflow:hidden;
+}
+
+.eyebrow{
+    color:var(--green2);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.hero h1{
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.08;
+    max-width:560px;
+    color:#23442d;
+    letter-spacing:-1.3px;
+}
+
+.hero p{
+    color:#607365;
+    margin-top:14px;
+    max-width:510px;
+    font-size:15px;
+}
+
+.hero-art{
+    font-size:104px;
+    filter:saturate(.8);
+    padding:0 30px;
+}
+
+.sectionhead{
+    max-width:1220px;
+    margin:34px auto 12px;
+    padding:0 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:16px;
+}
+
+.sectionhead h2{
+    font-size:25px;
+    letter-spacing:-.5px;
+}
+
+.sectionhead p{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+.count{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.products{
+    max-width:1220px;
+    margin:0 auto;
+    padding:12px 22px 34px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+}
+
+.product{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:15px;
+    overflow:hidden;
+    transition:transform .2s,box-shadow .2s;
+    position:relative;
+}
+
+.product:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px #243d2412;
+}
+
+.product-link{display:block}
+
+.product img{
+    width:100%;
+    height:205px;
+    object-fit:cover;
+    display:block;
+    background:#f0f3ed;
+}
+
+.product-content{padding:14px 15px 8px}
+
+.tag{
+    display:inline-block;
+    background:var(--mint);
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    padding:4px 8px;
+    border-radius:20px;
+    margin-bottom:8px;
+}
+
+.product h3{
+    font-size:16px;
+    line-height:1.3;
+    min-height:42px;
+    font-weight:750;
+}
+
+.product-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+}
+
+.price{
+    font-size:18px;
+    font-weight:850;
+    color:var(--green);
+}
+
+.unit{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:1px;
+}
+
+.add{
+    margin:8px 14px 15px;
+    width:calc(100% - 28px);
+    border:0;
+    border-radius:9px;
+    padding:11px 12px;
+    background:var(--green);
+    color:white;
+    font-weight:750;
+    cursor:pointer;
+    transition:background .2s;
+}
+
+.add:hover,.checkout:hover{background:#1d472d}
+
+.cart{
+    max-width:1176px;
+    margin:0 auto 48px;
+    padding:25px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    scroll-margin-top:100px;
+}
+
+.cart h2{
+    font-size:22px;
+    margin-bottom:14px;
+}
+
+.empty{
+    color:var(--muted);
+    padding:12px 0;
+}
+
+.cart-row{
+    display:grid;
+    grid-template-columns:1fr auto auto auto;
+    gap:14px;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.qty button,.remove,.secondary{
+    background:#f1f5ef;
+    color:var(--green);
+    border:1px solid #dce7da;
+    border-radius:7px;
+    padding:7px 10px;
+    cursor:pointer;
+}
+
+.remove{
+    color:#9a4c4c;
+    background:#fff8f6;
+    border-color:#f0dfda;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-size:20px;
+    font-weight:850;
+    margin:22px 0;
+}
+
+.checkout{
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:14px 22px;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.checkout:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.note{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.5;
+    margin-top:13px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#17251dcc;
+    z-index:20;
+    padding:18px;
+    overflow:auto;
+}
+
+.modal.open{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.modal-box{
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    width:min(650px,100%);
+    margin:25px auto;
+    box-shadow:0 20px 70px #0003;
+}
+
+.modal-box h2{margin-bottom:6px}
+
+.modal-box>p{
+    color:var(--muted);
+    margin-bottom:18px;
+    font-size:14px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+label{
+    display:block;
+    color:#526357;
+    font-size:13px;
+}
+
+input,textarea{
+    width:100%;
+    margin-top:6px;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #dce5da;
+    background:#fbfcfa;
+    color:var(--ink);
+    font:inherit;
+    outline-color:var(--green2);
+}
+
+textarea{min-height:75px}
+
+.full{grid-column:1/-1}
+
+.form-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+#result{
+    display:none;
+    margin-top:18px;
+    padding:15px;
+    border:1px solid #b8d5bc;
+    border-radius:9px;
+    background:#f0f7ef;
+    line-height:1.6;
+}
+
+footer{
+    background:#eef2eb;
+    color:#718075;
+    text-align:center;
+    padding:25px;
+    font-size:12px;
+}
+
+footer a{
+    color:var(--green);
+    font-weight:700;
+    margin-left:12px;
+}
+
+@media(max-width:900px){
+    .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .navlinks{display:none}
+    .hero-art{font-size:80px}
+}
+
+@media(max-width:620px){
+    .nav{
+        padding:9px 15px;
+        gap:10px;
+        flex-wrap:wrap;
+        min-height:0;
+    }
+
+    .brand img{
+        width:34px;
+        height:34px;
+    }
+
+    .brand-label{font-size:15px}
+
+    .search{
+        order:3;
+        flex-basis:100%;
+        max-width:none;
+    }
+
+    .cartjump{
+        margin-left:auto;
+        padding:10px 13px;
+        font-size:12px;
+    }
+
+    .hero{
+        margin-top:15px;
+        padding:0 12px;
+    }
+
+    .hero-inner{padding:27px 23px}
+    .hero-art{font-size:54px;padding:0}
+    .hero p{font-size:13px}
+
+    .sectionhead{padding:0 14px}
+
+    .products{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:11px;
+        padding:10px 12px 25px;
+    }
+
+    .product img{height:145px}
+    .product-content{padding:11px 11px 5px}
+    .product h3{font-size:14px;min-height:38px}
+    .price{font-size:16px}
+
+    .add{
+        font-size:12px;
+        padding:10px 5px;
+        margin:7px 10px 12px;
+        width:calc(100% - 20px);
+    }
+
+    .cart{
+        margin:0 12px 30px;
+        padding:17px;
+    }
+
+    .cart-row{
+        grid-template-columns:1fr auto;
+        gap:8px;
+    }
+
+    .qty{grid-column:1}
+    .line-price{grid-column:2;grid-row:1}
+
+    .remove{
+        grid-column:2;
+        grid-row:2;
+        justify-self:end;
+    }
+
+    .form-grid{grid-template-columns:1fr}
+    .full{grid-column:auto}
+    .modal-box{padding:19px}
+    .hero h1{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+Natürlich gut. Einfach genießen. · ATOMSPHERE VEGGIES
+</div>
+
+<header>
+<nav class="nav">
+
+<a class="brand" href="index.html" aria-label="ATOMSPHERE VEGGIES Startseite">
+    <img src="logo.png" alt="ATOMSPHERE Logo">
+    <span class="brand-label">
+        VEGGIES
+        <small>NATÜRLICHE GEMÜSEPRODUKTE</small>
+    </span>
+</a>
+
+<div class="navlinks">
+    <a href="#produkte">Shop</a>
+    <a href="#warenkorb">Warenkorb</a>
+    <a href="impressum.html">Impressum</a>
+</div>
+
+<div class="search">
+    <input id="productSearch" type="search"
+    placeholder="Produkte suchen …"
+    aria-label="Produkte suchen">
+</div>
+
+<button class="cartjump" type="button"
+onclick="document.getElementById('warenkorb').scrollIntoView({behavior:'smooth'})">
+🛒 Warenkorb
+</button>
+
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<div>
+    <div class="eyebrow">ATOMSPHERE VEGGIES</div>
+    <h1>Gemüse. Natürlich vielseitig.</h1>
+    <p>Entdecke praktische Gemüseprodukte für deine Küche – von fein gemahlenen Pulvern bis zu aromatischen Flocken und Stücken.</p>
+</div>
+<div class="hero-art" aria-hidden="true">🥬🥕</div>
+</div>
+</section>
+
+<div class="sectionhead" id="produkte">
+<div>
+    <h2>Unsere Produkte</h2>
+    <p>Entdecke deine neuen Küchenfavoriten.</p>
+</div>
+<span class="count" id="productCount">11 Produkte</span>
+</div>
+
+<div class="products" id="productGrid">
+
+<article class="product" data-name="spinatpulver">
+<a class="product-link" href="produkt.html?id=0">
+<img src="1.jpg" alt="Spinatpulver" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Spinatpulver</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(0)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="rote rüben pulver">
+<a class="product-link" href="produkt.html?id=1">
+<img src="2.jpg" alt="Rote Rüben Pulver" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Rote Rüben Pulver</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(1)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="karottenpulver">
+<a class="product-link" href="produkt.html?id=2">
+<img src="3.jpg" alt="Karottenpulver" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Karottenpulver</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(2)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="zucchinischeiben">
+<a class="product-link" href="produkt.html?id=3">
+<img src="4.jpg" alt="Zucchinischeiben" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Zucchinischeiben</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(3)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="rote rüben flocken">
+<a class="product-link" href="produkt.html?id=4">
+<img src="5.jpg" alt="Rote Rüben Flocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Rote Rüben Flocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(4)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="suppengemüse würfel">
+<a class="product-link" href="produkt.html?id=5">
+<img src="6.jpg" alt="Suppengemüse Würfel" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Suppengemüse Würfel</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(5)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="grüne bohnen gemahlen">
+<a class="product-link" href="produkt.html?id=6">
+<img src="7.jpg" alt="Grüne Bohnen gemahlen" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Grüne Bohnen gemahlen</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(6)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="karottenstücke">
+<a class="product-link" href="produkt.html?id=7">
+<img src="8.jpg" alt="Karottenstücke" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Karottenstücke</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(7)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="kürbisflocken">
+<a class="product-link" href="produkt.html?id=8">
+<img src="9.jpg" alt="Kürbisflocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Kürbisflocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(8)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="weißkrautflocken">
+<a class="product-link" href="produkt.html?id=9">
+<img src="10.jpg" alt="Weißkrautflocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Weißkrautflocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(9)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="buchweizenflocken">
+<a class="product-link" href="produkt.html?id=10">
+<img src="11.jpg" alt="Buchweizenflocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Buchweizenflocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(10)">In den Warenkorb</button>
+</article>
+
+</div>
+
+<section class="cart" id="warenkorb">
+<h2>🛒 Dein Warenkorb</h2>
+<div id="cartItems" class="empty">Dein Warenkorb ist noch leer.</div>
+<div class="total">
+<span>Gesamtbetrag</span>
+<span id="cartTotal">0,00 €</span>
+</div>
+<button class="checkout" id="checkoutButton"
+onclick="openCheckout()" disabled>
+Kostenpflichtig bestellen
+</button>
+<p class="note">Du kannst Mengen ändern und Produkte entfernen. Bitte prüfe deine Angaben vor dem Absenden.</p>
+</section>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+<h2>Bestellung abschließen</h2>
+<p>Bitte gib deine Kontaktdaten und Rechnungsadresse ein.</p>
+
+<form id="checkoutForm">
+<div class="form-grid">
+
+<label>Vorname *
+<input name="firstName" autocomplete="given-name" required>
+</label>
+
+<label>Nachname *
+<input name="lastName" autocomplete="family-name" required>
+</label>
+
+<label>E-Mail-Adresse *
+<input name="email" type="email" autocomplete="email" required>
+</label>
+
+<label>Telefon (optional)
+<input name="phone" type="tel" autocomplete="tel">
+</label>
+
+<label class="full">Straße und Hausnummer *
+<input name="address" autocomplete="street-address" required>
+</label>
+
+<label>PLZ *
+<input name="postalCode" autocomplete="postal-code" required>
+</label>
+
+<label>Ort *
+<input name="city" autocomplete="address-level2" required>
+</label>
+
+<label class="full">Nachricht (optional)
+<textarea name="notes"></textarea>
+</label>
+
+</div>
+
+<label style="position:absolute;left:-10000px" aria-hidden="true">
+Website
+<input name="website" tabindex="-1" autocomplete="off">
+</label>
+
+<div class="form-actions">
+<button class="checkout" type="submit" id="sendOrderButton">
+Bestellung verbindlich senden
+</button>
+<button class="secondary" type="button" onclick="closeCheckout()">
+Abbrechen
+</button>
+</div>
+</form>
+
+<div id="result">
+<h3>Bestellung</h3>
+<p id="orderStatus" role="status" aria-live="polite"></p>
+<div class="form-actions">
+<button class="secondary" type="button" onclick="closeCheckout()">Schließen</button>
+</div>
+</div>
+</div>
+</div>
+
+<iframe name="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
+
+<footer>
+© ATOMSPHERE VEGGIES
+<a href="impressum.html">Impressum</a>
+</footer>
+
+<script>
+"use strict";
+
+// BESTELL-ENDPUNKT – UNVERÄNDERT
+const ORDER_ENDPOINT =
+"https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
+
+const products = [
+    "Spinatpulver",
+    "Rote Rüben Pulver",
+    "Karottenpulver",
+    "Zucchinischeiben",
+    "Rote Rüben Flocken",
+    "Suppengemüse Würfel",
+    "Grüne Bohnen gemahlen",
+    "Karottenstücke",
+    "Kürbisflocken",
+    "Weißkrautflocken",
+    "Buchweizenflocken"
+];
+
+const unitPrice = 250;
+let cart = {};
+
+function loadCart() {
+    try {
+        cart = JSON.parse(localStorage.getItem("atomsphereCart") || "{}") || {};
+    } catch (error) {
+        cart = {};
+    }
+}
+
+function saveCart() {
+    localStorage.setItem("atomsphereCart", JSON.stringify(cart));
+}
+
+const money = cents =>
+    (cents / 100).toLocaleString("de-AT", {
+        style: "currency",
+        currency: "EUR"
+    });
+
+function addToCart(i) {
+    cart[i] = (Number(cart[i]) || 0) + 1;
+    saveCart();
+    renderCart();
+}
+
+function changeQty(i, delta) {
+    cart[i] = (Number(cart[i]) || 0) + delta;
+
+    if (cart[i] <= 0) delete cart[i];
+
+    saveCart();
+    renderCart();
+}
+
+function renderCart() {
+    const entries = Object.entries(cart).filter(([i,q]) =>
+        products[Number(i)] && Number(q) > 0
+    );
+
+    const count = entries.reduce(
+        (sum,[,qty]) => sum + Number(qty), 0
+    );
+
+    const total = count * unitPrice;
+
+    document.getElementById("cartTotal").textContent = money(total);
+    document.getElementById("checkoutButton").disabled = count === 0;
+
+    const box = document.getElementById("cartItems");
+
+    if (!entries.length) {
+        box.className = "empty";
+        box.textContent = "Dein Warenkorb ist noch leer.";
+        return;
+    }
+
+    box.className = "";
+
+    box.innerHTML = entries.map(([i,qty]) => `
+        <div class="cart-row">
+            <strong>${escapeHtml(products[Number(i)])}</strong>
+
+            <div class="qty">
+                <button type="button"
+                onclick="changeQty(${Number(i)},-1)">−</button>
+
+                <span>${Number(qty)}</span>
+
+                <button type="button"
+                onclick="changeQty(${Number(i)},1)">+</button>
+            </div>
+
+            <strong class="line-price">
+                ${money(Number(qty) * unitPrice)}
+            </strong>
+
+            <button type="button" class="remove"
+            onclick="changeQty(${Number(i)},-${Number(qty)})">
+                Entfernen
+            </button>
+        </div>
+    `).join("");
+}
+
+function openCheckout() {
+    if (Object.keys(cart).length) {
+        document.getElementById("checkoutModal").classList.add("open");
+    }
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").classList.remove("open");
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+document.getElementById("productSearch").addEventListener("input", function() {
+    const query = this.value.trim().toLocaleLowerCase("de");
+    let shown = 0;
+
+    document.querySelectorAll(".product").forEach(card => {
+        const match = card.dataset.name.includes(query);
+        card.hidden = !match;
+
+        if (match) shown++;
+    });
+
+    document.getElementById("productCount").textContent =
+        shown + " Produkte";
+});
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!Object.keys(cart).length) {
+        alert("Dein Warenkorb ist leer. Bitte wähle zuerst Produkte aus.");
+        return;
+    }
+
+    const form = e.currentTarget;
+
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+
+    const items = Object.entries(cart)
+        .filter(([i,q]) => products[Number(i)] && Number(q) > 0)
+        .map(([index,quantity]) => ({
+            name: products[Number(index)],
+            unit: "Packung",
+            quantity: Number(quantity),
+            unitPrice: unitPrice / 100,
+            lineTotal: (unitPrice * Number(quantity)) / 100
+        }));
+
+    const totalCents = items.reduce(
+        (sum,item) => sum + Math.round(item.lineTotal * 100), 0
+    );
+
+    const payload = {
+        firstName: formData.get("firstName"),
+        lastName: formData.get("lastName"),
+        email: formData.get("email"),
+        phone: formData.get("phone") || "",
+        address: formData.get("address"),
+        postalCode: formData.get("postalCode"),
+        city: formData.get("city"),
+        notes: formData.get("notes") || "",
+        website: formData.get("website") || "",
+        items: JSON.stringify(items),
+        total: (totalCents / 100).toFixed(2)
+    };
+
+    const postForm = document.createElement("form");
+
+    postForm.method = "POST";
+    postForm.action = ORDER_ENDPOINT;
+    postForm.target = "order-frame";
+    postForm.style.display = "none";
+
+    Object.entries(payload).forEach(([key,value]) => {
+        const input = document.createElement("input");
+
+        input.type = "hidden";
+        input.name = key;
+        input.value = String(value ?? "");
+
+        postForm.appendChild(input);
+    });
+
+    document.body.appendChild(postForm);
+
+    const button = document.getElementById("sendOrderButton");
+    const result = document.getElementById("result");
+    const status = document.getElementById("orderStatus");
+
+    button.disabled = true;
+    button.textContent = "Bestellung wird übermittelt ...";
+
+    result.style.display = "block";
+    form.style.display = "none";
+
+    status.textContent =
+        "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach auf die Bestellbestätigung. Falls keine E-Mail eintrifft, kontaktiere bitte den Shop.";
+
+    postForm.submit();
+
+    window.setTimeout(() => {
+        postForm.remove();
+        button.disabled = false;
+        button.textContent = "Bestellung verbindlich senden";
+    }, 5000);
+});
+
+loadCart();
+renderCart();
+</script>
+
+</body>
+</html>
