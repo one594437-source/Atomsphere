@@ -114,41 +114,34 @@ h1 span {
     margin-top: 8px;
 }
 
-/* MY SYSTEMS SECTION */
+/* INSTAGRAM */
 
-.systems {
-    padding: 80px 8%;
-    border-top: 1px solid #26344c;
-    text-align: center;
+.instagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
 }
 
-.systems h2 {
-    font-size: clamp(32px, 5vw, 48px);
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-    color: #62dfff;
-}
-
-.systems-description {
-    color: #aab8d0;
+.instagram a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
     font-size: 16px;
-    margin-bottom: 45px;
+    transition: 0.3s;
 }
 
-/* FIRST PRODUCT SLOT */
-
-.product-slot {
-    width: 100%;
-    max-width: 380px;
-    height: 320px;
-    background: #ffffff;
-    border: 2px solid #62dfff;
-    border-radius: 12px;
-    margin: 0 auto;
-    box-shadow: 0 0 25px rgba(0, 191, 255, 0.15);
+.instagram a:hover {
+    color: #e8a4ff;
+    transform: scale(1.05);
 }
 
-/* END MY SYSTEMS */
+.instagram svg {
+    width: 28px;
+    height: 28px;
+}
 
 footer {
     text-align: center;
@@ -166,8 +159,6 @@ footer {
     .stats { gap: 35px; }
     .atom { font-size: 110px; }
     header { padding: 0 5%; }
-    .systems { padding: 60px 5%; }
-    .product-slot { height: 280px; }
 }
 </style>
 </head>
@@ -210,24 +201,44 @@ footer {
     </div>
 </section>
 
-<!-- MY SYSTEMS -->
+<footer>
 
-<section class="systems" id="systems">
+    <div class="instagram">
+        <a href="https://www.instagram.com/_atomsphere/"
+           target="_blank"
+           rel="noopener noreferrer">
 
-    <h2>MY SYSTEMS</h2>
+            <svg viewBox="0 0 24 24" fill="none">
+                <defs>
+                    <linearGradient id="instaGradient"
+                        x1="0%" y1="100%"
+                        x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FFDC80"/>
+                        <stop offset="30%" stop-color="#FCAF45"/>
+                        <stop offset="60%" stop-color="#DD2A7B"/>
+                        <stop offset="100%" stop-color="#8134AF"/>
+                    </linearGradient>
+                </defs>
 
-    <p class="systems-description">
-        Discover my systems and products.
-    </p>
+                <rect x="3" y="3" width="18" height="18"
+                    rx="5" stroke="url(#instaGradient)"
+                    stroke-width="2"/>
 
-    <div class="product-slot">
-        <!-- FIRST PRODUCT GOES HERE -->
+                <circle cx="12" cy="12" r="4"
+                    stroke="url(#instaGradient)"
+                    stroke-width="2"/>
+
+                <circle cx="17.5" cy="6.5" r="1"
+                    fill="#FCAF45"/>
+            </svg>
+
+            @_atomsphere
+
+        </a>
     </div>
 
-</section>
-
-<footer>
     © 2026 ATOM-WORLD.SITE · ALL RIGHTS RESERVED
+
 </footer>
 
 </body>
