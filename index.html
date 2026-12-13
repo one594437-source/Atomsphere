@@ -46,8 +46,8 @@ button:hover{background:#1d472d}
 .products{max-width:1220px;margin:auto;padding:12px 22px 35px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
 .product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #243d2412}
-.product img{width:100%;height:190px;object-fit:cover;display:block;background:#edf1e9}
-.product-content{padding:14px 15px 8px}
+.product img{width:100%;height:190px;object-fit:cover;display:block;background:#edf1e9;cursor:pointer}
+.product-content{padding:14px 15px 8px;cursor:pointer}
 .tag{display:inline-block;background:var(--mint);color:var(--green);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:4px 8px;border-radius:20px;margin-bottom:8px}
 .product h3{font-size:16px;line-height:1.3;min-height:42px}
 .description{font-size:12px;color:var(--muted);margin-top:7px;min-height:38px}
@@ -68,7 +68,59 @@ button:hover{background:#1d472d}
 .info{max-width:1176px;margin:25px auto 45px;padding:25px;background:#eef2eb;border-radius:15px}
 .info h2{font-size:22px;margin-bottom:12px}
 .info p{font-size:14px;color:#536457;margin:8px 0}
-.modal{display:none;position:fixed;inset:0;background:#17251dcc;z-index:20;padding:18px;overflow:auto}
+
+/* Okno szczegółów produktu */
+.detail-modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#17251dcc;
+ z-index:30;
+ padding:18px;
+ overflow:auto;
+}
+.detail-modal.open{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.detail-box{
+ background:white;
+ border-radius:16px;
+ width:min(700px,100%);
+ overflow:hidden;
+ position:relative;
+ margin:auto;
+}
+.detail-box img{
+ width:100%;
+ height:300px;
+ object-fit:cover;
+ display:block;
+ background:#edf1e9;
+}
+.detail-content{padding:24px}
+.detail-content h2{color:var(--green);margin-bottom:12px}
+.detail-content p{color:var(--muted);margin-bottom:18px}
+.detail-price{font-size:25px;font-weight:850;color:var(--green);margin-bottom:15px}
+.detail-close{
+ position:absolute;
+ top:12px;
+ right:12px;
+ background:white;
+ color:var(--green);
+ border:0;
+ border-radius:50%;
+ width:38px;
+ height:38px;
+ font-size:23px;
+ cursor:pointer;
+ box-shadow:0 2px 10px #0002;
+}
+.detail-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.detail-buttons .add{margin:0;width:auto}
+
+.modal{display:none;position:fixed;inset:0;background:#17251dcc;z-index:40;padding:18px;overflow:auto}
 .modal.open{display:flex;justify-content:center;align-items:flex-start}
 .modal-box{background:white;border-radius:16px;padding:25px;width:min(650px,100%);margin:25px auto}
 .modal-box h2{margin-bottom:6px}
@@ -113,6 +165,8 @@ footer a{color:var(--green);font-weight:700;margin-left:12px}
  .form-grid{grid-template-columns:1fr}
  .full{grid-column:auto}
  .modal-box{padding:19px}
+ .detail-box img{height:210px}
+ .detail-content{padding:18px}
 }
 </style>
 </head>
@@ -169,6 +223,24 @@ dla osób mieszkających w Wiedniu.
 </div>
 
 <div class="products" id="productGrid"></div>
+
+<!-- Okno ze szczegółami wybranego produktu -->
+<div class="detail-modal" id="detailModal" onclick="closeProductDetail(event)">
+ <div class="detail-box" onclick="event.stopPropagation()">
+  <button class="detail-close" type="button" onclick="closeProductDetail()">×</button>
+  <img id="detailImage" src="" alt="Zdjęcie produktu">
+  <div class="detail-content">
+   <span class="tag">Szczegóły oferty</span>
+   <h2 id="detailName"></h2>
+   <p id="detailDescription"></p>
+   <div class="detail-price" id="detailPrice"></div>
+   <div class="detail-buttons">
+    <button class="add" id="detailAddButton" type="button">Dodaj do koszyka</button>
+    <button class="secondary" type="button" onclick="closeProductDetail()">Zamknij</button>
+   </div>
+  </div>
+ </div>
+</div>
 
 <section class="info" id="pomoc">
 <h2>Pomoc w sprawach urzędowych – Wiedeń</h2>
@@ -276,56 +348,56 @@ const ORDER_ENDPOINT =
 const products = [
 {
  name:"Kurs meldunku w Wiedniu",
- description:"Praktyczny kurs online dotyczący procedury meldunkowej.",
+ description:"Praktyczny kurs online dotyczący procedury meldunkowej. Dowiesz się, jakie dokumenty są zwykle potrzebne do zameldowania w Wiedniu, gdzie znaleźć formularze i jak przygotować się do wizyty w urzędzie. Kurs ma charakter informacyjny i edukacyjny.",
  price:2000,
  unit:"kurs online",
  image:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=700"
 },
 {
  name:"Kurs MA35 – podstawy",
- description:"Wprowadzenie do procedur i dokumentów związanych z MA35.",
+ description:"Wprowadzenie do procedur i dokumentów związanych z MA35. Poznasz podstawowe pojęcia, dowiesz się, jak porządkować dokumenty i jak przygotować pytania dotyczące swojej sprawy. Kurs nie zastępuje indywidualnej porady prawnej.",
  price:3000,
  unit:"kurs online",
  image:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700"
 },
 {
  name:"Kurs dokumenty i formularze",
- description:"Jak przygotować i uporządkować dokumenty urzędowe.",
+ description:"Praktyczny kurs pokazujący, jak czytać formularze, przygotowywać dokumenty i porządkować załączniki. Dowiesz się, jak sprawdzać kompletność dokumentacji przed jej złożeniem.",
  price:2000,
  unit:"kurs online",
  image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700"
 },
 {
  name:"Kurs życie i formalności w Austrii",
- description:"Praktyczna wiedza o codziennych formalnościach w Austrii.",
+ description:"Praktyczna wiedza o codziennych formalnościach w Austrii. Kurs omawia podstawowe sprawy administracyjne, organizację dokumentów i sposoby szukania oficjalnych informacji.",
  price:3000,
  unit:"kurs online",
  image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700"
 },
 {
  name:"Kurs korespondencji urzędowej",
- description:"Jak rozumieć pisma i przygotowywać odpowiedzi.",
+ description:"Naucz się lepiej rozumieć pisma urzędowe i przygotowywać odpowiedzi. Kurs wyjaśnia podstawową strukturę korespondencji, ważne terminy i zasady porządkowania otrzymanych dokumentów.",
  price:2000,
  unit:"kurs online",
  image:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=700"
 },
 {
  name:"Konsultacja administracyjna",
- description:"Indywidualna konsultacja dotycząca spraw urzędowych w Wiedniu.",
+ description:"Indywidualna konsultacja dotycząca spraw urzędowych w Wiedniu. Omówimy Twoją sytuację, uporządkujemy pytania i wskażemy, jakie informacje lub dokumenty warto przygotować przed kontaktem z odpowiednim urzędem.",
  price:3000,
  unit:"konsultacja",
  image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700"
 },
 {
  name:"Pomoc w przygotowaniu dokumentów",
- description:"Wsparcie w uporządkowaniu i przygotowaniu dokumentacji.",
+ description:"Wsparcie w uporządkowaniu i przygotowaniu dokumentacji. Możemy pomóc sprawdzić, czy dokumenty są czytelne, uporządkowane i przygotowane do dalszego wykorzystania. Zakres pracy ustalamy przed rozpoczęciem usługi.",
  price:3000,
  unit:"usługa",
  image:"https://images.unsplash.com/photo-1556761175-b413da4baf72?w=700"
 },
 {
  name:"Skomplikowane sprawy urzędowe",
- description:"Indywidualna, zaawansowana pomoc administracyjna.",
+ description:"Indywidualna, zaawansowana pomoc administracyjna przy bardziej złożonych sprawach. Najpierw omawiamy sytuację i ustalamy możliwy zakres wsparcia. Cena wynosi 200 € za godzinę. Przed rozpoczęciem pracy potwierdzamy przewidywany czas i koszt.",
  price:20000,
  unit:"godzina",
  image:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700"
@@ -350,24 +422,50 @@ function renderProducts(){
  const grid=document.getElementById("productGrid");
 
  grid.innerHTML=products.map((p,i)=>`
- <article class="product" data-name="${escapeHtml(p.name.toLocaleLowerCase("pl"))}">
- <a href="produkt.html?id=${i}">
- <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
- <div class="product-content">
- <span class="tag">${i===7?"Pomoc indywidualna":"Kursy i usługi"}</span>
- <h3>${escapeHtml(p.name)}</h3>
- <p class="description">${escapeHtml(p.description)}</p>
- <div class="product-bottom">
- <div>
- <div class="price">${money(p.price)}</div>
- <div class="unit">${escapeHtml(p.unit)}</div>
- </div>
- </div>
- </div>
- </a>
- <button class="add" type="button" onclick="addToCart(${i})">Dodaj do koszyka</button>
+ <article class="product">
+  <div onclick="showProduct(${i})" style="cursor:pointer">
+   <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
+   <div class="product-content">
+    <span class="tag">${i===7?"Pomoc indywidualna":"Kursy i usługi"}</span>
+    <h3>${escapeHtml(p.name)}</h3>
+    <p class="description">${escapeHtml(p.description)}</p>
+    <div class="product-bottom">
+     <div>
+      <div class="price">${money(p.price)}</div>
+      <div class="unit">${escapeHtml(p.unit)}</div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <button class="add" type="button" onclick="addToCart(${i})">
+   Dodaj do koszyka
+  </button>
  </article>
  `).join("");
+}
+
+function showProduct(i){
+ const p=products[i];
+ if(!p) return;
+
+ document.getElementById("detailImage").src=p.image;
+ document.getElementById("detailImage").alt=p.name;
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailDescription").textContent=p.description;
+ document.getElementById("detailPrice").textContent=
+  money(p.price)+" / "+p.unit;
+
+ document.getElementById("detailAddButton").onclick=function(){
+  addToCart(i);
+  closeProductDetail();
+ };
+
+ document.getElementById("detailModal").classList.add("open");
+}
+
+function closeProductDetail(event){
+ if(event && event.target!==document.getElementById("detailModal")) return;
+ document.getElementById("detailModal").classList.remove("open");
 }
 
 function loadCart(){
@@ -418,14 +516,14 @@ function renderCart(){
 
  box.innerHTML=entries.map(([i,q])=>`
  <div class="cart-row">
- <strong>${escapeHtml(products[Number(i)].name)}</strong>
- <div class="qty">
- <button type="button" onclick="changeQty(${Number(i)},-1)">−</button>
- <span>${Number(q)}</span>
- <button type="button" onclick="changeQty(${Number(i)},1)">+</button>
- </div>
- <strong class="line-price">${money(products[Number(i)].price*Number(q))}</strong>
- <button type="button" class="remove" onclick="changeQty(${Number(i)},-${Number(q)})">Usuń</button>
+  <strong>${escapeHtml(products[Number(i)].name)}</strong>
+  <div class="qty">
+   <button type="button" onclick="changeQty(${Number(i)},-1)">−</button>
+   <span>${Number(q)}</span>
+   <button type="button" onclick="changeQty(${Number(i)},1)">+</button>
+  </div>
+  <strong class="line-price">${money(products[Number(i)].price*Number(q))}</strong>
+  <button type="button" class="remove" onclick="changeQty(${Number(i)},-${Number(q)})">Usuń</button>
  </div>
  `).join("");
 }
@@ -444,8 +542,9 @@ document.getElementById("productSearch").addEventListener("input",function(){
  const query=this.value.trim().toLocaleLowerCase("pl");
  let shown=0;
 
- document.querySelectorAll(".product").forEach(card=>{
-  const match=card.dataset.name.includes(query);
+ document.querySelectorAll(".product").forEach((card,i)=>{
+  const match=products[i].name.toLocaleLowerCase("pl").includes(query) ||
+   products[i].description.toLocaleLowerCase("pl").includes(query);
   card.hidden=!match;
   if(match) shown++;
  });
@@ -522,7 +621,7 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
  form.style.display="none";
 
  status.textContent=
- "Przesyłanie zamówienia zostało rozpoczęte. Sprawdź pocztę e-mail, aby znaleźć potwierdzenie. Jeśli wiadomość nie dotrze, skontaktuj się ze sklepem.";
+ "Wysyłanie zamówienia zostało rozpoczęte. To nie jest jeszcze potwierdzenie odbioru przez sklep. Sprawdź pocztę e-mail, aby znaleźć potwierdzenie.";
 
  postForm.submit();
 
