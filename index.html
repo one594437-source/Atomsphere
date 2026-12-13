@@ -5,342 +5,343 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123b68">
-<title>Wszystkie sprawy urzędowe – Wiedeń</title>
+<title>Wszystkie sprawy urzędowe – Wiedeń | Kurs online</title>
+
 <style>
 :root{
-  --navy:#123b68;--blue:#1e5b96;--blue2:#2e75b8;
-  --pale:#eaf2fa;--ice:#f5f8fc;--ink:#172b42;
-  --muted:#66788d;--line:#dce5ef;--white:#fff;
+ --navy:#123b68;
+ --blue:#1e5b96;
+ --light:#eaf2fa;
+ --bg:#f5f8fc;
+ --white:#fff;
+ --ink:#172b42;
+ --muted:#66788d;
+ --line:#dce5ef;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ice);color:var(--ink);font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit}
-.topbar{background:var(--navy);color:#fff;text-align:center;padding:8px;font-size:12px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:28px;min-height:78px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:850;color:var(--navy)}
-.brand-mark{width:39px;height:39px;border-radius:10px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:20px}
-.navlinks{display:flex;gap:23px;margin-left:auto;font-size:14px;color:#52677e}
-.nav-cta,.primary,.add,.checkout{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:12px 18px;font-weight:750;cursor:pointer}
-.nav-cta:hover,.primary:hover,.add:hover,.checkout:hover{background:var(--blue2)}
-.hero{background:linear-gradient(120deg,#eaf2fa,#f8fbff 65%,#e5eef8);border-bottom:1px solid var(--line)}
-.hero-inner{max-width:1180px;margin:auto;padding:76px 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.08;color:var(--navy);max-width:680px}
-.hero p{color:#5d7187;max-width:610px;margin-top:18px;font-size:17px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.secondary{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9cadd;background:#fff;color:var(--navy);border-radius:8px;padding:11px 17px;font-weight:700;cursor:pointer}
-.hero-art{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 18px 45px #173a5d12}
-.hero-art svg{width:100%;height:auto;display:block}
-.art-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}
-.section{padding:58px 0}
-.section-head{margin-bottom:25px}
-.section-head h2{font-size:29px;color:var(--navy)}
-.section-head p{color:var(--muted);margin-top:5px}
-.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.service{background:#fff;border:1px solid var(--line);border-radius:13px;padding:23px;box-shadow:0 5px 18px #173a5d08}
-.service-icon{width:43px;height:43px;border-radius:10px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:21px;margin-bottom:14px}
-.service h3{font-size:17px;color:var(--navy);margin-bottom:7px}
-.service p{font-size:14px;color:var(--muted)}
-.offer{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:15px;padding:26px}
-.offer h3{font-size:21px;color:var(--navy)}
-.offer p{color:var(--muted);font-size:14px;margin-top:5px}
-.price{font-size:28px;font-weight:850;color:var(--navy);white-space:nowrap}
-.small{font-size:12px;color:var(--muted)}
-.cart{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px;margin-bottom:55px;scroll-margin-top:100px}
-.cart h2{font-size:23px;color:var(--navy);margin-bottom:13px}
-.empty{color:var(--muted);padding:12px 0}
-.cart-row{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
-.qty{display:flex;align-items:center;gap:9px}
-.qty button,.remove{background:var(--pale);color:var(--navy);border:1px solid #cbd9e8;border-radius:7px;padding:6px 10px;cursor:pointer}
-.remove{color:#8b3c48;background:#fff7f7;border-color:#ecd8dc}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:850;margin:22px 0;color:var(--navy)}
-.checkout:disabled{opacity:.4;cursor:not-allowed}
-.note{font-size:12px;color:var(--muted);margin-top:12px}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{background:var(--navy);color:white;text-align:center;padding:9px;font-size:13px}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:20px}
+.brand{font-size:17px;font-weight:800;color:var(--navy)}
+.logo{display:inline-grid;place-items:center;background:var(--navy);color:white;width:38px;height:38px;border-radius:9px;margin-right:8px}
+.nav button{margin-left:auto}
+.btn{background:var(--navy);color:white;border:0;border-radius:8px;padding:13px 20px;font-weight:bold}
+.btn:hover{background:var(--blue)}
+.secondary{background:white;color:var(--navy);border:1px solid #bdcddd;border-radius:8px;padding:12px 19px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#eaf2fa,#fff);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1150px;margin:auto;padding:75px 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(35px,5vw,55px);line-height:1.1;color:var(--navy)}
+.hero p{margin-top:20px;color:var(--muted);font-size:17px;max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.visual{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 15px 40px #123b6810}
+.visual svg{width:100%;height:auto}
+.visual p{text-align:center;font-size:13px;margin-top:10px}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+.section{padding:60px 0}
+.section h2{color:var(--navy);font-size:30px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:25px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:white;border:1px solid var(--line);border-radius:13px;padding:24px}
+.feature .icon{font-size:27px;color:var(--blue);margin-bottom:12px}
+.feature h3{color:var(--navy);font-size:18px;margin-bottom:7px}
+.feature p{font-size:14px;color:var(--muted)}
+.course{background:white;border:1px solid var(--line);border-radius:16px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.course h3{font-size:24px;color:var(--navy)}
+.course p{color:var(--muted);margin-top:8px}
+.price{font-size:32px;font-weight:800;color:var(--navy)}
+.price small{display:block;font-size:12px;color:var(--muted);font-weight:normal}
+.buy{margin-top:14px}
+.notice{font-size:12px;color:var(--muted);margin-top:18px}
+footer{background:#102f52;color:#d4dfeb;text-align:center;padding:28px 15px;font-size:13px}
+footer a{color:white;text-decoration:underline}
 .modal{display:none;position:fixed;inset:0;background:#10243dcc;z-index:20;padding:18px;overflow:auto}
 .modal.open{display:flex;justify-content:center;align-items:flex-start}
-.modal-box{background:#fff;border-radius:15px;padding:25px;width:min(650px,100%);margin:25px auto}
-.modal-box h2{color:var(--navy);margin-bottom:6px}
-.modal-box>p{color:var(--muted);margin-bottom:18px;font-size:14px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-label{display:block;color:#52677e;font-size:13px}
-input,textarea{width:100%;margin-top:6px;padding:12px;border-radius:8px;border:1px solid #cbd8e6;background:#fbfdff;color:var(--ink)}
-textarea{min-height:80px}
+.modal-box{background:white;border-radius:15px;padding:27px;width:min(600px,100%);margin:25px auto}
+.modal-box h2{color:var(--navy);margin-bottom:5px}
+.modal-box>p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;color:#52677e}
+input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd8e6;border-radius:8px;background:#fbfdff}
 .full{grid-column:1/-1}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-#result{display:none;margin-top:18px;padding:15px;border:1px solid #b9cadd;border-radius:9px;background:#f1f6fc}
-footer{background:#102f52;color:#d4dfeb;text-align:center;padding:27px 18px;font-size:12px}
-footer a{color:#fff;font-weight:700;margin-left:12px}
-.disclaimer{font-size:12px;color:var(--muted);margin-top:18px}
-@media(max-width:850px){
- .hero-inner{grid-template-columns:1fr;padding-top:55px}
- .services{grid-template-columns:repeat(2,1fr)}
+.summary{background:var(--light);padding:14px;border-radius:9px;margin:17px 0;color:var(--navy);font-weight:bold}
+.actions-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#success{display:none;background:#eef7f0;border:1px solid #c8e3cf;border-radius:10px;padding:18px;margin-top:18px}
+@media(max-width:800px){
+ .hero-inner{grid-template-columns:1fr;padding:48px 20px}
+ .features{grid-template-columns:1fr 1fr}
 }
-@media(max-width:620px){
- .nav{padding:10px 14px;gap:10px;flex-wrap:wrap}
- .brand{font-size:14px}
- .navlinks{order:3;flex-basis:100%;justify-content:space-between;font-size:12px;margin:0}
- .nav-cta{margin-left:auto;padding:9px 12px;font-size:12px}
- .hero-inner{padding:42px 17px;gap:25px}
- .hero p{font-size:15px}
- .wrap{padding:0 14px}
- .section{padding:42px 0}
- .services{grid-template-columns:1fr}
- .offer{grid-template-columns:1fr}
- .cart{padding:17px}
- .cart-row{grid-template-columns:1fr auto;gap:8px}
+@media(max-width:560px){
+ .nav{padding:12px}
+ .brand{font-size:13px}
+ .nav button{padding:10px;font-size:12px}
+ .hero-inner{padding:40px 16px}
+ .wrap{padding:0 15px}
+ .features{grid-template-columns:1fr}
+ .course{grid-template-columns:1fr}
  .form-grid{grid-template-columns:1fr}
  .full{grid-column:auto}
  .modal-box{padding:19px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="topbar">Wszystkie sprawy urzędowe w Wiedniu · Pomoc i obsługa biurowa</div>
+<div class="topbar">
+KURS ONLINE · SPRAWY URZĘDOWE W AUSTRII
+</div>
 
 <header>
 <nav class="nav">
-<a class="brand" href="#"><span class="brand-mark">§</span><span>SPRAWY URZĘDOWE</span></a>
-<div class="navlinks">
-<a href="#leistungen">Usługi</a>
-<a href="#angebot">Oferta</a>
-<a href="#warenkorb">Koszyk</a>
-</div>
-<button class="nav-cta" onclick="openCheckout()">Zamów termin</button>
+<a class="brand" href="#">
+<span class="logo">§</span>
+WSZYSTKIE SPRAWY URZĘDOWE
+</a>
+<button class="btn" onclick="openOrder()">Kup kurs online</button>
 </nav>
 </header>
 
 <section class="hero">
 <div class="hero-inner">
+
 <div>
-<div class="eyebrow">Pomoc w sprawach urzędowych w Wiedniu</div>
-<h1>Wszystkie sprawy urzędowe w Wiedniu – pomożemy Ci je załatwić.</h1>
-<p>Pomagamy w umawianiu terminów, wypełnianiu formularzy, przygotowywaniu wniosków i kompletowaniu dokumentów. Jasno, rzetelnie i z pełnym zaangażowaniem.</p>
-<div class="hero-actions">
-<button class="primary" onclick="openCheckout()">Zamów termin</button>
-<a class="secondary" href="#leistungen">Zobacz usługi</a>
+<div class="eyebrow">Praktyczny kurs online</div>
+
+<h1>Sprawy urzędowe w Wiedniu – dowiedz się, jak sobie z nimi radzić.</h1>
+
+<p>
+Poznaj podstawowe procedury, dokumenty i formalności związane
+z życiem w Austrii. Kurs online w języku polskim, który możesz
+przerabiać we własnym tempie.
+</p>
+
+<div class="actions">
+<button class="btn" onclick="openOrder()">Kup kurs online – 25 €</button>
+<a class="secondary" href="#kurs">Zobacz szczegóły</a>
 </div>
 </div>
 
-<div class="hero-art">
-<svg viewBox="0 0 480 310" xmlns="http://www.w3.org/2000/svg">
-<rect x="20" y="20" width="440" height="270" rx="18" fill="#f3f7fc"/>
-<rect x="80" y="68" width="190" height="150" rx="9" fill="#fff" stroke="#cbd9e8" stroke-width="4"/>
-<path d="M110 105h130M110 132h110M110 159h120" stroke="#9bb2ca" stroke-width="8" stroke-linecap="round"/>
-<rect x="295" y="98" width="105" height="125" rx="8" fill="#dce9f6"/>
-<path d="M315 130h65M315 153h65M315 176h45" stroke="#5d86b1" stroke-width="7" stroke-linecap="round"/>
-<circle cx="345" cy="65" r="28" fill="#1e5b96"/>
-<path d="M333 65l9 9 17-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-<rect x="145" y="235" width="190" height="13" rx="6" fill="#123b68"/>
-<path d="M185 248v20M295 248v20" stroke="#123b68" stroke-width="9" stroke-linecap="round"/>
+<div class="visual">
+<svg viewBox="0 0 450 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="15" y="15" width="420" height="270" rx="18" fill="#f1f6fc"/>
+<rect x="85" y="55" width="190" height="170" rx="10" fill="white" stroke="#cbd9e8" stroke-width="4"/>
+<path d="M115 95h130M115 125h105M115 155h125M115 185h80" stroke="#9bb2ca" stroke-width="8" stroke-linecap="round"/>
+<circle cx="330" cy="105" r="48" fill="#1e5b96"/>
+<path d="M307 105l16 16 31-37" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="275" y="185" width="110" height="55" rx="9" fill="#dce9f6"/>
+<path d="M295 204h70M295 222h45" stroke="#5d86b1" stroke-width="7" stroke-linecap="round"/>
 </svg>
-<div class="art-caption">Sprawy urzędowe bez niepotrzebnego stresu.</div>
+<p>Wiedza, która pomaga załatwiać formalności.</p>
 </div>
+
 </div>
 </section>
 
 <main>
-<section class="section wrap" id="leistungen">
-<div class="section-head">
-<h2>W czym możemy pomóc?</h2>
-<p>Wsparcie w codziennych formalnościach i kontaktach z urzędami w Wiedniu.</p>
+
+<section class="section wrap">
+<h2>Czego dowiesz się na kursie?</h2>
+<p class="sub">Praktyczne materiały dotyczące codziennych formalności w Austrii.</p>
+
+<div class="features">
+<div class="feature">
+<div class="icon">▣</div>
+<h3>Dokumenty i formularze</h3>
+<p>Jak przygotować się do wypełniania typowych formularzy i wniosków.</p>
 </div>
-<div class="services">
-<article class="service"><div class="service-icon">▣</div><h3>Sprawy urzędowe i wnioski</h3><p>Pomoc w przygotowaniu dokumentów oraz wypełnianiu formularzy i wniosków.</p></article>
-<article class="service"><div class="service-icon">◷</div><h3>Umawianie terminów</h3><p>Pomoc w znalezieniu wolnych terminów i organizacji wizyt w urzędach.</p></article>
-<article class="service"><div class="service-icon">✉</div><h3>Korespondencja urzędowa</h3><p>Pomoc w porządkowaniu pism oraz przygotowaniu odpowiedzi na korespondencję.</p></article>
-<article class="service"><div class="service-icon">▤</div><h3>Formularze i dokumenty</h3><p>Pomoc w kompletowaniu, kopiowaniu i porządkowaniu wymaganych dokumentów.</p></article>
-<article class="service"><div class="service-icon">▦</div><h3>Usługi biurowe</h3><p>Pomoc administracyjna, przygotowywanie pism i porządkowanie dokumentacji.</p></article>
-<article class="service"><div class="service-icon">♧</div><h3>Indywidualna pomoc</h3><p>Wyjaśnimy, jakie formalności warto wykonać w następnej kolejności.</p></article>
+
+<div class="feature">
+<div class="icon">◷</div>
+<h3>Terminy w urzędach</h3>
+<p>Jak szukać terminów i przygotować się do wizyty w urzędzie.</p>
 </div>
-<p class="disclaimer">Ważne: oferujemy pomoc administracyjną i organizacyjną. Nie świadczymy usług adwokackich ani porad prawnych i nie reprezentujemy klientów przed sądami lub urzędami.</p>
+
+<div class="feature">
+<div class="icon">✉</div>
+<h3>Pisma urzędowe</h3>
+<p>Jak czytać korespondencję i rozumieć podstawowe informacje w pismach.</p>
+</div>
+
+<div class="feature">
+<div class="icon">▤</div>
+<h3>Formalności w Austrii</h3>
+<p>Omówienie wybranych procedur administracyjnych i wymaganych dokumentów.</p>
+</div>
+
+<div class="feature">
+<div class="icon">⌂</div>
+<h3>Codzienne sprawy</h3>
+<p>Praktyczne wskazówki dotyczące organizacji spraw i dokumentacji.</p>
+</div>
+
+<div class="feature">
+<div class="icon">✓</div>
+<h3>Nauka we własnym tempie</h3>
+<p>Możliwość zapoznania się z materiałami wtedy, kiedy Ci odpowiada.</p>
+</div>
+</div>
 </section>
 
-<section class="section wrap" id="angebot">
-<div class="section-head">
-<h2>Nasza oferta</h2>
-<p>Przejrzysta oferta pomocy w formalnościach.</p>
-</div>
-<div class="offer">
+<section class="section wrap" id="kurs">
+<h2>Kup dostęp do kursu</h2>
+<p class="sub">Jednorazowa opłata za kurs online.</p>
+
+<div class="course">
 <div>
-<h3>Pomoc administracyjna – 20 minut</h3>
-<p>20-minutowa konsultacja organizacyjna i omówienie kolejnych kroków związanych z Twoją sprawą.</p>
+<h3>Kurs online – Sprawy urzędowe w Austrii</h3>
+<p>
+Materiały edukacyjne w języku polskim. Po zakupie otrzymasz
+informacje dotyczące dostępu do kursu.
+</p>
+<p class="notice">
+Zakres materiałów, sposób dostępu i termin udostępnienia kursu
+zostaną potwierdzone w wiadomości po złożeniu zamówienia.
+</p>
 </div>
+
 <div>
-<div class="price">25,00 €</div>
-<div class="small">za 20 minut pomocy</div>
-<button class="add" style="margin-top:12px" onclick="openCheckout()">Zamów termin</button>
+<div class="price">25,00 €<small>jednorazowo</small></div>
+<button class="btn buy" onclick="openOrder()">Kup kurs online</button>
 </div>
 </div>
+
+<p class="notice">
+Kurs ma charakter edukacyjny i informacyjny. Nie stanowi porady
+prawnej ani reprezentacji przed urzędami. Przed zakupem zapoznaj się
+z warunkami sprzedaży i zasadami dostępu do materiałów.
+</p>
 </section>
 
-<section class="cart wrap" id="warenkorb">
-<h2>Twój koszyk</h2>
-<div id="cartItems" class="empty">Koszyk jest pusty.</div>
-<div class="total"><span>Łączna kwota</span><span id="cartTotal">0,00 €</span></div>
-<button class="checkout" id="checkoutButton" onclick="openCheckout()" disabled>Przejdź do formularza</button>
-<p class="note">Zgłoszenie zostanie wysłane po wypełnieniu formularza.</p>
-</section>
 </main>
 
-<div class="modal" id="checkoutModal">
-<div class="modal-box">
-<h2>Zamów termin</h2>
-<p>Podaj dane kontaktowe, preferowany termin i krótko opisz, w czym potrzebujesz pomocy. Termin potwierdzimy e-mailem.</p>
+<footer>
+© WSZYSTKIE SPRAWY URZĘDOWE – WIEDEŃ
+<br><br>
+Kurs edukacyjny online · Kontakt: uzupełnij swój adres e-mail
+</footer>
 
-<form id="checkoutForm">
+<div class="modal" id="orderModal">
+<div class="modal-box">
+<h2>Zamów kurs online</h2>
+<p>Wypełnij formularz, aby złożyć zamówienie.</p>
+
+<form id="orderForm">
 <div class="form-grid">
-<label>Imię *<input name="firstName" required></label>
-<label>Nazwisko *<input name="lastName" required></label>
-<label>Adres e-mail *<input name="email" type="email" required></label>
-<label>Telefon<input name="phone" type="tel"></label>
-<label class="full">Ulica i numer domu<input name="address"></label>
-<label>Kod pocztowy<input name="postalCode"></label>
-<label>Miejscowość<input name="city"></label>
-<label>Preferowana data<input name="appointmentDate" type="date"></label>
-<label>Preferowana godzina<input name="appointmentTime" type="time"></label>
-<label class="full">Dane do rachunku<input name="billingName" placeholder="Imię i nazwisko lub firma"></label>
-<label class="full">Adres do rachunku<input name="billingAddress" placeholder="Ulica, numer, kod pocztowy, miejscowość"></label>
-<label class="full">Numer VAT / UID<input name="vatNumber"></label>
-<label class="full">Czego dotyczy Twoja sprawa? *<textarea name="notes" required placeholder="Opisz krótko, w czym potrzebujesz pomocy."></textarea></label>
+
+<label>Imię *
+<input name="firstName" required autocomplete="given-name">
+</label>
+
+<label>Nazwisko *
+<input name="lastName" required autocomplete="family-name">
+</label>
+
+<label class="full">Adres e-mail *
+<input name="email" type="email" required autocomplete="email">
+</label>
+
+<label>Telefon
+<input name="phone" type="tel" autocomplete="tel">
+</label>
+
+<label>Państwo
+<input name="country" value="Austria">
+</label>
+
+<label class="full">Dane do rachunku
+<input name="billingName" placeholder="Imię i nazwisko lub nazwa firmy">
+</label>
+
+<label class="full">Adres do rachunku
+<input name="billingAddress" placeholder="Ulica, numer, kod pocztowy, miejscowość">
+</label>
+
+<label class="full">Numer VAT / UID (opcjonalnie)
+<input name="vatNumber">
+</label>
+
 </div>
-<div class="form-actions">
-<button class="checkout" type="submit" id="sendOrderButton">Wyślij zgłoszenie</button>
-<button class="secondary" type="button" onclick="closeCheckout()">Anuluj</button>
+
+<div class="summary">
+Kurs online – Sprawy urzędowe w Austrii<br>
+Cena: 25,00 €
+</div>
+
+<label>
+<input type="checkbox" required style="display:inline;width:auto">
+Akceptuję warunki sprzedaży i politykę prywatności.
+</label>
+
+<div class="actions-form">
+<button class="btn" type="submit">Złóż zamówienie</button>
+<button class="secondary" type="button" onclick="closeOrder()">Anuluj</button>
 </div>
 </form>
-<div id="result">
-<h3>Zgłoszenie</h3>
-<p id="orderStatus" role="status"></p>
-<button class="secondary" type="button" onclick="closeCheckout()">Zamknij</button>
-</div>
-</div>
+
+<div id="success">
+<h3>Dziękujemy za zamówienie!</h3>
+<p id="successText"></p>
 </div>
 
-<footer>
-© SPRAWY URZĘDOWE · Pomoc w sprawach urzędowych w Wiedniu
-<a href="impressum.html">Informacje prawne</a>
-</footer>
+</div>
+</div>
 
 <script>
 "use strict";
 
-// Google Apps Script podłączymy później.
-const products = ["Pomoc administracyjna – 20 minut"];
-const unitPrice = 2500;
-let cart = {};
+// Google Apps Script podłączymy w kolejnym etapie.
+const COURSE_PRICE = 25;
 
-const money = cents => (cents/100).toLocaleString("de-AT", {
- style:"currency",currency:"EUR"
+function openOrder(){
+ document.getElementById("orderModal").classList.add("open");
+}
+
+function closeOrder(){
+ document.getElementById("orderModal").classList.remove("open");
+}
+
+document.getElementById("orderModal").addEventListener("click",function(e){
+ if(e.target===this) closeOrder();
 });
 
-function saveCart(){
- localStorage.setItem("officeHelpCart",JSON.stringify(cart));
-}
-
-function addToCart(i){
- cart[i]=(Number(cart[i])||0)+1;
- saveCart();
- renderCart();
-}
-
-function changeQty(i,delta){
- cart[i]=(Number(cart[i])||0)+delta;
- if(cart[i]<=0) delete cart[i];
- saveCart();
- renderCart();
-}
-
-function escapeHtml(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function renderCart(){
- const entries=Object.entries(cart).filter(([i,q])=>products[Number(i)]&&Number(q)>0);
- const count=entries.reduce((sum,[,qty])=>sum+Number(qty),0);
- const total=count*unitPrice;
-
- document.getElementById("cartTotal").textContent=money(total);
- document.getElementById("checkoutButton").disabled=count===0;
-
- const box=document.getElementById("cartItems");
-
- if(!entries.length){
-  box.className="empty";
-  box.textContent="Koszyk jest pusty.";
-  return;
- }
-
- box.className="";
- box.innerHTML=entries.map(([i,qty])=>`
- <div class="cart-row">
- <strong>${escapeHtml(products[Number(i)])}</strong>
- <div class="qty">
- <button type="button" onclick="changeQty(${Number(i)},-1)">−</button>
- <span>${Number(qty)}</span>
- <button type="button" onclick="changeQty(${Number(i)},1)">+</button>
- </div>
- <strong>${money(Number(qty)*unitPrice)}</strong>
- <button type="button" class="remove" onclick="changeQty(${Number(i)},-${Number(qty)})">Usuń</button>
- </div>`).join("");
-}
-
-function openCheckout(){
- if(!Object.keys(cart).length){
-  cart={0:1};
-  saveCart();
-  renderCart();
- }
- document.getElementById("checkoutModal").classList.add("open");
-}
-
-function closeCheckout(){
- document.getElementById("checkoutModal").classList.remove("open");
-}
-
-document.getElementById("checkoutForm").addEventListener("submit",function(e){
+document.getElementById("orderForm").addEventListener("submit",function(e){
  e.preventDefault();
 
  if(!this.reportValidity()) return;
 
- const data=new FormData(this);
- const order={
-  firstName:data.get("firstName"),
-  lastName:data.get("lastName"),
-  email:data.get("email"),
-  phone:data.get("phone"),
-  address:data.get("address"),
-  postalCode:data.get("postalCode"),
-  city:data.get("city"),
-  appointmentDate:data.get("appointmentDate"),
-  appointmentTime:data.get("appointmentTime"),
-  billingName:data.get("billingName"),
-  billingAddress:data.get("billingAddress"),
-  vatNumber:data.get("vatNumber"),
-  notes:data.get("notes"),
-  service:products[0],
-  quantity:cart[0]||1,
-  total:((cart[0]||1)*unitPrice/100).toFixed(2),
+ const formData = new FormData(this);
+
+ const order = {
+  firstName:formData.get("firstName"),
+  lastName:formData.get("lastName"),
+  email:formData.get("email"),
+  phone:formData.get("phone"),
+  country:formData.get("country"),
+  billingName:formData.get("billingName"),
+  billingAddress:formData.get("billingAddress"),
+  vatNumber:formData.get("vatNumber"),
+  course:"Kurs online – Sprawy urzędowe w Austrii",
+  price:COURSE_PRICE,
   currency:"EUR"
  };
 
- // Na razie pokazujemy podsumowanie lokalnie.
- // Później tutaj podłączymy Google Apps Script.
- document.getElementById("checkoutForm").style.display="none";
- document.getElementById("result").style.display="block";
- document.getElementById("orderStatus").textContent=
-  "Dziękujemy, "+order.firstName+"! Formularz został przygotowany. Wysyłkę zgłoszenia i potwierdzenie e-mail podłączymy po konfiguracji Google Apps Script.";
+ // Na razie zamówienie jest tylko lokalnie przygotowane.
+ // Wysyłkę, płatność i e-mail podłączymy przez Google Apps Script.
+ console.log("Zamówienie kursu:",order);
 
- console.log("Zamówienie:",order);
+ document.getElementById("orderForm").style.display="none";
+ document.getElementById("success").style.display="block";
+
+ document.getElementById("successText").textContent =
+  "Dziękujemy, "+order.firstName+"! Formularz został przygotowany. Wysyłkę zamówienia i informacje o płatności podłączymy w kolejnym etapie.";
+
 });
-
-renderCart();
 </script>
+
 </body>
 </html>
