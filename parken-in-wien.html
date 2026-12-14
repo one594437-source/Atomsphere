@@ -382,15 +382,6 @@ footer a {
         value=""
       >
 
-      <label style="position:absolute;left:-10000px" aria-hidden="true">
-        Website
-        <input
-          name="website"
-          tabindex="-1"
-          autocomplete="off"
-        >
-      </label>
-
       <button
         type="submit"
         id="sendOrderButton"
@@ -505,7 +496,7 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     0
   );
 
-  // Gleiche Feldstruktur wie im funktionierenden Veggies-Shop.
+  // Bestelldaten ohne das versteckte Website-Feld.
   const payload = {
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
@@ -515,12 +506,11 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     postalCode: formData.get("postalCode"),
     city: formData.get("city"),
     notes: formData.get("notes") || "",
-    website: formData.get("website") || "",
     items: JSON.stringify(items),
     total: (totalCents / 100).toFixed(2)
   };
 
-  // Verstecktes POST-Formular wie bei ATOM VEGGIES.
+  // Verstecktes POST-Formular
   const postForm = document.createElement("form");
 
   postForm.method = "POST";
@@ -552,11 +542,11 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
   result.style.display = "block";
 
   status.textContent =
-    "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach auf die Bestellbestätigung. Falls keine E-Mail eintrifft, kontaktiere bitte den Shop.";
+    "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach. Diese Anzeige ist noch keine Bestätigung des tatsächlichen Eingangs.";
 
   form.style.display = "none";
 
-  // POST an denselben Google-Script-Endpunkt.
+  // POST an Google Apps Script
   postForm.submit();
 
   window.setTimeout(() => {
