@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parken in Wien – ATOM Online-Kurs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8fb;color:#1b2b40;line-height:1.55}
+a{text-decoration:none;color:inherit}
+header{background:#fff;border-bottom:1px solid #e4eaf0}
+nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:24px;letter-spacing:2px;color:#10233f}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:700;color:#29425f}
+.wrap{max-width:1000px;margin:35px auto;padding:0 22px}
+.hero{background:#e8f1fa;padding:38px;border-radius:18px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#27669e;font-weight:800}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;color:#10233f;margin:10px 0 15px}
+.lead{font-size:17px;color:#4e6278;max-width:720px}
+.layout{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;margin-top:22px;align-items:start}
+.panel{background:#fff;border:1px solid #e2e9f0;border-radius:15px;padding:25px}
+h2{font-size:23px;color:#10233f;margin-bottom:12px}
+ul{padding-left:20px;color:#52657a}
+li{margin:8px 0}
+.price{font-size:30px;font-weight:900;color:#1e5d94;margin:8px 0}
+button{border:0;border-radius:9px;padding:13px 18px;background:#1e5d94;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{width:100%;padding:11px;border:1px solid #d5e0ea;border-radius:8px;font:inherit;margin:5px 0 12px}
+.cartline{padding:12px 0;border-bottom:1px solid #e8edf2;display:flex;justify-content:space-between;gap:10px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:850;margin:18px 0}
+.small{font-size:12px;color:#748398;margin-top:12px}
+.status{margin-top:15px;padding:12px;border-radius:8px;background:#eef5fb;color:#234b70;display:none}
+footer{text-align:center;padding:25px;color:#6b7b8d;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:25px}.wrap{margin:20px auto}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a class="brand" href="index.html">ATOM</a>
+<div class="links">
+<a href="index.html">Startseite</a>
+<a href="atom-veggies.html">Atom Veggies</a>
+<a href="parken-in-wien.html">Parken in Wien</a>
+</div>
+</nav>
+</header>
+
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">ATOM ONLINE-KURS</div>
+<h1>Parken in Wien – wo darfst du parken und wo nicht?</h1>
+<p class="lead">Ein verständlicher Praxis-Leitfaden zu Kurzparkzonen, Parkpickerl, Geschäftsstraßen, Halte- und Parkverboten sowie häufigen Parkfallen in Wien. Der Kurs enthält keinen Quizteil.</p>
+</section>
+
+<div class="layout">
+<section class="panel">
+<h2>Was du im Kurs lernst</h2>
+<ul>
+<li>Wie die flächendeckende Kurzparkzone in Wien funktioniert.</li>
+<li>Worauf du bei Parkschein, Park-App und Parkpickerl achten musst.</li>
+<li>Welche Besonderheiten in Geschäftsstraßen gelten.</li>
+<li>Den Unterschied zwischen Halten und Parken.</li>
+<li>Typische Parkfallen: Kreuzungen, Schutzwege, Haltestellen, Einfahrten, Ladezonen, E-Ladeplätze, Zusatztafeln und temporäre Verbote.</li>
+<li>Wie du vor dem Weggehen deinen Parkplatz kontrollierst.</li>
+</ul>
+<p class="small">Hinweis: Verkehrsregeln und örtliche Beschilderungen können sich ändern. Maßgeblich sind immer die aktuelle Beschilderung und die geltenden gesetzlichen Bestimmungen. Der Kurs ist eine praktische Orientierung und keine Rechtsberatung.</p>
+</section>
+
+<aside class="panel">
+<h2>Online-Kurs bestellen</h2>
+<p>Digitaler Kurs als PDF</p>
+<div class="price" id="priceLabel">€ 29,90</div>
+<button type="button" id="addButton">In den Warenkorb</button>
+
+<div id="cart" style="display:none;margin-top:20px">
+<h2>Dein Warenkorb</h2>
+<div class="cartline">
+<strong>Parken in Wien – Online-Kurs (PDF)</strong>
+<span>€ 29,90</span>
+</div>
+<div class="total">
+<span>Gesamt</span><span>€ 29,90</span>
+</div>
+
+<form id="orderForm">
+<label>Vorname *</label>
+<input name="firstName" required autocomplete="given-name">
+<label>Nachname *</label>
+<input name="lastName" required autocomplete="family-name">
+<label>E-Mail-Adresse *</label>
+<input name="email" type="email" required autocomplete="email">
+<label>Telefon (optional)</label>
+<input name="phone" type="tel">
+<label>Nachricht (optional)</label>
+<input name="notes">
+<button type="submit" id="submitButton">Bestellung verbindlich senden</button>
+</form>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<p class="small">Mit dem Absenden wird eine Bestellanfrage an den Google-Script-Endpunkt übermittelt. Diese Seite verarbeitet derzeit keine Online-Zahlung.</p>
+</div>
+</aside>
+</div>
+</main>
+
+<footer>© ATOM · <a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a></footer>
+
+<iframe name="order-frame" id="order-frame" style="display:none"></iframe>
+
+<script>
+"use strict";
+
+const ORDER_ENDPOINT =
+"https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
+
+const COURSE_PRICE_EUR = 29.90;
+let added = false;
+
+const money = value => value.toLocaleString("de-AT", {
+    style:"currency",
+    currency:"EUR"
+});
+
+document.getElementById("priceLabel").textContent = money(COURSE_PRICE_EUR);
+document.querySelector(".cartline span").textContent = money(COURSE_PRICE_EUR);
+document.querySelector(".total span:last-child").textContent = money(COURSE_PRICE_EUR);
+
+document.getElementById("addButton").addEventListener("click", () => {
+    added = true;
+    document.getElementById("cart").style.display = "block";
+    document.getElementById("addButton").textContent = "Im Warenkorb";
+    document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("orderForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    if (!added) {
+        alert("Bitte lege den Kurs zuerst in den Warenkorb.");
+        return;
+    }
+
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+
+    const items = [{
+        name:"Parken in Wien – Online-Kurs (PDF)",
+        unit:"Digitaler Kurs",
+        quantity:1,
+        unitPrice:COURSE_PRICE_EUR,
+        lineTotal:COURSE_PRICE_EUR
+    }];
+
+    const payload = {
+        firstName:data.get("firstName"),
+        lastName:data.get("lastName"),
+        email:data.get("email"),
+        phone:data.get("phone") || "",
+        address:"Digitaler Kurs – keine Lieferadresse",
+        postalCode:"",
+        city:"",
+        notes:data.get("notes") || "Bestellung Parken in Wien Online-Kurs",
+        website:"",
+        items:JSON.stringify(items),
+        total:COURSE_PRICE_EUR.toFixed(2)
+    };
+
+    const postForm = document.createElement("form");
+    postForm.method = "POST";
+    postForm.action = ORDER_ENDPOINT;
+    postForm.target = "order-frame";
+    postForm.style.display = "none";
+
+    Object.entries(payload).forEach(([key,value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = String(value ?? "");
+        postForm.appendChild(input);
+    });
+
+    document.body.appendChild(postForm);
+
+    const button = document.getElementById("submitButton");
+    const status = document.getElementById("status");
+
+    button.disabled = true;
+    button.textContent = "Bestellung wird übermittelt …";
+    status.style.display = "block";
+    status.textContent = "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach. Diese Anzeige bestätigt noch keinen Zahlungseingang.";
+
+    postForm.submit();
+
+    setTimeout(() => {
+        postForm.remove();
+        button.disabled = false;
+        button.textContent = "Bestellung verbindlich senden";
+    }, 5000);
+});
+</script>
+</body>
+</html>
