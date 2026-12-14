@@ -2,697 +2,639 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Atom Connecting People</title>
+  <title>Atom Connecting People</title>
 
-<meta name="description" content="Atom Connecting People - Connecting people, creating opportunities and helping you find the right contacts.">
+  <meta name="description" content="Looking for someone? Tell Atom Connecting People who you need, and let us help you find the right connection.">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f8faff;
-    color: #17243a;
-    line-height: 1.6;
-}
-
-.container {
-    width: 90%;
-    max-width: 1150px;
-    margin: auto;
-}
-
-/* NAVIGATION */
-
-header {
-    background: white;
-    padding: 22px 0;
-    border-bottom: 1px solid #e5eaf2;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #17243a;
-}
-
-.logo span {
-    color: #2458d3;
-}
-
-nav a {
-    text-decoration: none;
-    color: #17243a;
-    margin-left: 20px;
-    font-weight: bold;
-}
-
-/* BUTTONS */
-
-.button {
-    display: inline-block;
-    background: #2458d3;
-    color: white;
-    padding: 14px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-}
-
-.button:hover {
-    background: #173da0;
-}
-
-/* HERO SECTION */
-
-.hero {
-    padding: 90px 0;
-    background: linear-gradient(120deg, #edf2ff, white);
-}
-
-.hero-content {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
-    gap: 50px;
-}
-
-.hero h1 {
-    font-size: 55px;
-    line-height: 1.1;
-    margin: 20px 0;
-}
-
-.hero h1 span {
-    color: #2458d3;
-}
-
-.hero p {
-    color: #66748a;
-    font-size: 19px;
-    margin-bottom: 25px;
-}
-
-/* PERSONAL PHOTO */
-
-.photo-box {
-    background: white;
-    padding: 12px;
-    border-radius: 25px;
-    box-shadow: 0 15px 40px #00000012;
-}
-
-.photo-box img {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-    border-radius: 18px;
-}
-
-.photo-box h3 {
-    padding: 15px 5px 0;
-}
-
-.photo-box p {
-    font-size: 15px;
-    padding: 0 5px;
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 75px 0;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.section-description {
-    text-align: center;
-    color: #66748a;
-    margin-bottom: 40px;
-}
-
-/* ABOUT */
-
-.about-text {
-    text-align: center;
-    max-width: 780px;
-    margin: auto;
-    font-size: 17px;
-    color: #526078;
-}
-
-/* HOW IT WORKS */
-
-.steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.step {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    border: 1px solid #e5eaf2;
-}
-
-.step h3 {
-    margin: 15px 0 10px;
-}
-
-.step p {
-    color: #66748a;
-}
-
-/* REQUEST FORM */
-
-.request {
-    background: #edf2ff;
-}
-
-.form-container {
-    max-width: 700px;
-    margin: auto;
-    background: white;
-    padding: 35px;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px #00000010;
-}
-
-form label {
-    display: block;
-    font-weight: bold;
-    margin: 15px 0 7px;
-}
-
-form input,
-form select,
-form textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #dce2ed;
-    border-radius: 10px;
-    font-size: 15px;
-    font-family: inherit;
-}
-
-form textarea {
-    height: 150px;
-    resize: vertical;
-}
-
-form input:focus,
-form textarea:focus,
-form select:focus {
-    outline: 2px solid #2458d3;
-}
-
-form button {
-    width: 100%;
-    margin-top: 20px;
-    font-size: 16px;
-}
-
-.form-note {
-    font-size: 13px;
-    color: #66748a;
-    margin-top: 15px;
-}
-
-/* CONTACT SECTION */
-
-.contact {
-    text-align: center;
-    background: white;
-}
-
-.contact h2 {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.contact p {
-    color: #66748a;
-    margin-bottom: 12px;
-}
-
-.email {
-    color: #2458d3;
-    font-size: 21px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.email:hover {
-    text-decoration: underline;
-}
-
-/* FOOTER */
-
-footer {
-    background: #17243a;
-    color: white;
-    padding: 35px 20px;
-    text-align: center;
-}
-
-footer p {
-    margin-top: 8px;
-    color: #cbd4e4;
-}
-
-/* MOBILE DESIGN */
-
-@media(max-width: 750px) {
-
-    .hero-content {
-        grid-template-columns: 1fr;
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .hero h1 {
-        font-size: 40px;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .steps {
-        grid-template-columns: 1fr;
+    body {
+      font-family: Arial, sans-serif;
+      color: #26364a;
+      background: #ffffff;
+      line-height: 1.7;
     }
 
-    nav {
-        flex-wrap: wrap;
-    }
+    /* NAVIGATION */
 
-    nav a {
-        margin-left: 8px;
-        font-size: 12px;
+    header {
+      background: #ffffff;
+      color: #15345b;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #e6edf5;
     }
 
     .logo {
-        font-size: 19px;
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #15345b;
     }
 
-    .photo-box img {
-        height: 300px;
+    nav a {
+      color: #15345b;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .form-container {
-        padding: 22px;
+    nav a:hover {
+      color: #398bd6;
     }
-}
-</style>
+
+    /* HERO */
+
+    .hero {
+      background: #eef5fc;
+      color: #15345b;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 55px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+      color: #15345b;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #53677f;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .hero-image {
+      width: 300px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 5px solid white;
+      box-shadow: 0 12px 35px rgba(21,52,91,0.12);
+    }
+
+    .button {
+      display: inline-block;
+      background: #286db3;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #15345b;
+      transform: translateY(-2px);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      color: #15345b;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+      color: #64758a;
+    }
+
+    /* ABOUT */
+
+    .about {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .highlight {
+      color: #286db3;
+      font-weight: bold;
+    }
+
+    /* HOW IT WORKS */
+
+    .how-section {
+      background: #f4f8fc;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .step {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #e2ebf5;
+      box-shadow: 0 5px 20px rgba(21,52,91,0.05);
+      text-align: center;
+    }
+
+    .step-number {
+      background: #e2effb;
+      color: #286db3;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .step h3 {
+      color: #15345b;
+      margin-bottom: 12px;
+    }
+
+    /* REQUEST FORM */
+
+    .request-section {
+      background: #eef5fc;
+    }
+
+    .request-box {
+      background: #ffffff;
+      max-width: 700px;
+      margin: auto;
+      padding: 40px;
+      border-radius: 14px;
+      border: 1px solid #dce8f5;
+      box-shadow: 0 8px 30px rgba(21,52,91,0.07);
+    }
+
+    .request-box h2 {
+      text-align: center;
+      color: #15345b;
+      margin-bottom: 12px;
+    }
+
+    .request-box > p {
+      text-align: center;
+      color: #64758a;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 17px 0 7px;
+      color: #26364a;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d2deeb;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #ffffff;
+      color: #26364a;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #8bb9e5;
+      border-color: #398bd6;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: none;
+      margin-top: 25px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .contact a {
+      color: #286db3;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #15345b;
+      color: #ffffff;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #b9d9f7;
+      text-decoration: none;
+    }
+
+    /* MOBILE DESIGN */
+
+    @media (max-width: 750px) {
+
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 9px;
+      }
+
+      .hero {
+        text-align: center;
+        justify-content: center;
+        padding: 65px 7%;
+      }
+
+      .hero-image {
+        width: 240px;
+        height: 280px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .request-box {
+        padding: 25px 20px;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+  <!-- HEADER -->
 
-<header>
-<div class="container">
-
-<nav>
+  <header>
 
     <div class="logo">
-        ATOM <span>CONNECTING PEOPLE</span>
+      ATOM CONNECTING PEOPLE
     </div>
 
-    <div>
-        <a href="#about">About</a>
-        <a href="#how">How it works</a>
-        <a href="#request">Request</a>
-        <a href="#contact">Contact</a>
-    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#how">How It Works</a>
+      <a href="#request">Find Someone</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-</nav>
+  </header>
 
-</div>
-</header>
+  <main>
 
+    <!-- HERO SECTION -->
 
-<!-- HOMEPAGE -->
+    <section class="hero">
 
-<section class="hero">
+      <div class="hero-text">
 
-<div class="container hero-content">
+        <h1>
+          Looking for someone?
+          Let me help you find the right connection.
+        </h1>
 
-<div>
+        <p>
+          Tell me who you are looking for, what you need,
+          or what you are trying to achieve. I'll look through
+          my personal network and see who I can connect you with.
+        </p>
 
-    <h1>
-        Know someone?<br>
-        Let's make the
-        <span>connection.</span>
-    </h1>
+        <a href="#request" class="button">
+          Tell Me Who You Need
+        </a>
 
-    <p>
-        Sometimes the right introduction can make
-        all the difference.
+      </div>
 
-        If you are looking for a person, a service,
-        a business contact or a new opportunity,
-        tell me what you need.
+      <img
+        src="your-photo.jpg"
+        alt="Your personal photo"
+        class="hero-image"
+      >
 
-        If I know someone who can help,
-        I will see what I can do for you.
-    </p>
+    </section>
 
-    <a href="#request" class="button">
-        Tell me what you need
-    </a>
+    <!-- ABOUT SECTION -->
 
-</div>
+    <section id="about">
 
+      <h2 class="section-title">
+        The Right Person Can Make a Difference
+      </h2>
 
-<!-- YOUR PERSONAL PHOTO -->
+      <div class="about">
 
-<div class="photo-box">
+        <p>
+          Sometimes what you need is not just information.
+          You need to meet the right person.
+        </p>
 
-    <!-- PUT YOUR PHOTO IN THIS FOLDER -->
-    <!-- NAME IT: your-photo.jpg -->
+        <p style="margin-top:20px;">
+          Whether you are searching for a professional,
+          a business contact, an expert, a service provider,
+          a job opportunity, or someone with specific experience,
+          I may be able to help.
+        </p>
 
-    <img src="your-photo.jpg" alt="Your personal photo">
+        <p style="margin-top:20px;">
+          <span class="highlight">
+            My service is simple: I use my personal network
+            to help you find the people you are looking for.
+          </span>
+        </p>
 
-    <h3>Your Name Here</h3>
+      </div>
 
-    <p>Connecting people. Creating opportunities.</p>
+    </section>
 
-</div>
+    <!-- HOW IT WORKS -->
 
-</div>
-</section>
+    <section id="how" class="how-section">
 
+      <h2 class="section-title">
+        How It Works
+      </h2>
 
-<!-- ABOUT -->
+      <p class="section-intro">
+        A simple way to find the right people through personal connections.
+      </p>
 
-<section id="about">
-
-<div class="container">
-
-    <h2 class="section-title">
-        Welcome to Atom Connecting People
-    </h2>
-
-    <p class="section-description">
-        A place where people meet, connections happen
-        and opportunities begin.
-    </p>
-
-    <div class="about-text">
-
-        My goal is simple: to help people find
-        the right connections.
-
-        Maybe you need someone with a particular skill,
-        a professional service, a business contact,
-        a job opportunity or simply someone who can
-        point you in the right direction.
-
-        <br><br>
-
-        Tell me what you are looking for.
-
-        If I know someone who might be able to help,
-        I will see what I can do for you.
-
-        <br><br>
-
-        Sometimes one introduction is all it takes
-        to open a new door.
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- HOW IT WORKS -->
-
-<section id="how">
-
-<div class="container">
-
-    <h2 class="section-title">
-        How does it work?
-    </h2>
-
-    <p class="section-description">
-        Three simple steps to make a connection.
-    </p>
-
-    <div class="steps">
+      <div class="steps">
 
         <div class="step">
 
-            <h3>01. Send a request</h3>
+          <div class="step-number">1</div>
 
-            <p>
-                Tell me who you are looking for
-                or what kind of service you need.
-                Explain what you have in mind.
-            </p>
+          <h3>Tell Me Who You Need</h3>
+
+          <p>
+            Describe the person you are looking for,
+            their experience, skills, or the kind of connection you need.
+          </p>
 
         </div>
-
 
         <div class="step">
 
-            <h3>02. I check my network</h3>
+          <div class="step-number">2</div>
 
-            <p>
-                I will look at your request
-                and see whether I know someone
-                who might be able to help.
-            </p>
+          <h3>I'll Check My Network</h3>
+
+          <p>
+            I'll think about who I know and whether
+            someone in my network could be the right match.
+          </p>
 
         </div>
-
 
         <div class="step">
 
-            <h3>03. Let's connect</h3>
+          <div class="step-number">3</div>
 
-            <p>
-                If I find a suitable connection,
-                I will get back to you and see
-                how I can introduce you.
-            </p>
+          <h3>Let's Make a Connection</h3>
+
+          <p>
+            If I find a suitable person and they are happy
+            to be introduced, I'll help make the connection.
+          </p>
 
         </div>
 
-    </div>
+      </div>
 
-</div>
+    </section>
 
-</section>
+    <!-- REQUEST FORM -->
 
+    <section id="request" class="request-section">
 
-<!-- REQUEST FORM -->
+      <div class="request-box">
 
-<section class="request" id="request">
+        <h2>Who Are You Looking For?</h2>
 
-<div class="container">
+        <p>
+          Tell me what kind of person or connection you need.
+          I'll see what I can do for you.
+        </p>
 
-    <h2 class="section-title">
-        Who or what are you looking for?
-    </h2>
+        <form
+          action="https://formsubmit.co/one594437@gmail.com"
+          method="POST"
+        >
 
-    <p class="section-description">
-        Tell me what you need. Maybe I can help!
-    </p>
+          <input
+            type="hidden"
+            name="_subject"
+            value="New connection request - Atom Connecting People"
+          >
 
+          <input
+            type="hidden"
+            name="_template"
+            value="table"
+          >
 
-    <div class="form-container">
+          <input
+            type="hidden"
+            name="_captcha"
+            value="true"
+          >
 
-        <!-- REQUESTS WILL BE SENT TO YOUR EMAIL -->
+          <label for="name">Your Name</label>
 
-        <form action="https://formsubmit.co/one594437@gmail.com"
-              method="POST">
+          <input
+            type="text"
+            id="name"
+            name="Name"
+            placeholder="Enter your name"
+            required
+          >
 
-            <!-- EMAIL SETTINGS -->
+          <label for="email">Your Email Address</label>
 
-            <input type="hidden"
-                   name="_subject"
-                   value="New request - Atom Connecting People">
+          <input
+            type="email"
+            id="email"
+            name="Email"
+            placeholder="Enter your email"
+            required
+          >
 
-            <input type="hidden"
-                   name="_captcha"
-                   value="true">
+          <label for="category">
+            What kind of person are you looking for?
+          </label>
 
-            <input type="hidden"
-                   name="_template"
-                   value="table">
+          <select
+            id="category"
+            name="Category"
+            required
+          >
 
+            <option value="">Choose a category</option>
+            <option>Business Contact</option>
+            <option>Professional / Expert</option>
+            <option>Job / Career Opportunity</option>
+            <option>Investor / Business Partner</option>
+            <option>Service Provider</option>
+            <option>Advice / Mentorship</option>
+            <option>Personal Connection</option>
+            <option>Other</option>
 
-            <!-- NAME -->
+          </select>
 
-            <label>Your name *</label>
+          <label for="description">
+            Describe Who You Need
+          </label>
 
-            <input
-                type="text"
-                name="name"
-                placeholder="Enter your name"
-                required
-            >
+          <textarea
+            id="description"
+            name="Description"
+            placeholder="Tell me what kind of person you are looking for, what experience or skills they should have, and why you need this connection..."
+            required
+          ></textarea>
 
+          <label for="location">
+            Preferred Location (Optional)
+          </label>
 
-            <!-- EMAIL -->
+          <input
+            type="text"
+            id="location"
+            name="Location"
+            placeholder="City, country, or anywhere"
+          >
 
-            <label>Your email *</label>
+          <label for="extra">
+            Anything Else I Should Know? (Optional)
+          </label>
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Enter your email address"
-                required
-            >
+          <textarea
+            id="extra"
+            name="Additional Information"
+            placeholder="Share any other details that might help me find the right person."
+            style="min-height:90px;"
+          ></textarea>
 
-
-            <!-- CATEGORY -->
-
-            <label>What kind of help do you need? *</label>
-
-            <select name="category" required>
-
-                <option value="">Choose an option</option>
-
-                <option>Looking for a person or contact</option>
-
-                <option>Professional service</option>
-
-                <option>Business opportunity</option>
-
-                <option>Work opportunity</option>
-
-                <option>Looking for a company</option>
-
-                <option>Advice or information</option>
-
-                <option>Something else</option>
-
-            </select>
-
-
-            <!-- REQUEST DETAILS -->
-
-            <label>Describe your request *</label>
-
-            <textarea
-                name="request"
-                placeholder="Tell me exactly who or what you are looking for. What kind of help do you need?"
-                required
-            ></textarea>
-
-
-            <!-- LOCATION -->
-
-            <label>Where are you located?</label>
-
-            <input
-                type="text"
-                name="location"
-                placeholder="City / Country"
-            >
-
-
-            <!-- SUBMIT -->
-
-            <button type="submit" class="button">
-                Send my request
-            </button>
-
-            <p class="form-note">
-                Your request will be sent to Atom Connecting People.
-                Please do not include passwords or sensitive personal information.
-            </p>
+          <button
+            type="submit"
+            class="button submit-button"
+          >
+            Send My Request
+          </button>
 
         </form>
 
-    </div>
+      </div>
 
-</div>
+    </section>
 
-</section>
+    <!-- CONTACT SECTION -->
 
+    <section id="contact" class="contact">
 
-<!-- CONTACT -->
+      <h2 class="section-title">
+        Let's Make the Right Connection
+      </h2>
 
-<section class="contact" id="contact">
+      <p>
+        Have a question before sending your request?
+      </p>
 
-<div class="container">
-
-    <h2>Let's stay connected!</h2>
-
-    <p>
-        Have a question? Want to find someone?
-        Or maybe you have an interesting opportunity?
-    </p>
-
-    <p>
-        Feel free to contact me directly.
-    </p>
-
-    <a class="email"
-       href="mailto:one594437@gmail.com">
-
-        one594437@gmail.com
-
-    </a>
-
-</div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <h2>ATOM CONNECTING PEOPLE</h2>
-
-    <p>Connecting people. Creating opportunities.</p>
-
-    <p>
+      <p style="margin-top:15px;">
         Email:
-        <a href="mailto:one594437@gmail.com"
-           style="color:white;">
-            one594437@gmail.com
+        <a href="mailto:one594437@gmail.com">
+          one594437@gmail.com
         </a>
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © <span id="year"></span>
+      Atom Connecting People. All rights reserved.
     </p>
 
     <p>
-        © <span id="year"></span>
-        Atom Connecting People. All rights reserved.
+      Bringing the right people together.
     </p>
 
-</footer>
+  </footer>
 
-<script>
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-</script>
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
