@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f8f3">
-<title>ATOMSPHERE VEGGIES – Natürliche Gemüseprodukte</title>
+<title>Atom Veggies – Gemüse-Shop</title>
 
 <style>
 :root{
@@ -57,7 +57,6 @@ header{
     min-height:88px;
 }
 
-/* LOGO */
 .brand{
     display:flex;
     align-items:center;
@@ -177,12 +176,6 @@ header{
     margin-top:14px;
     max-width:510px;
     font-size:15px;
-}
-
-.hero-art{
-    font-size:104px;
-    filter:saturate(.8);
-    padding:0 30px;
 }
 
 .sectionhead{
@@ -378,179 +371,146 @@ header{
 .note{
     font-size:12px;
     color:var(--muted);
-    line-height:1.5;
-    margin-top:13px;
+    margin-top:12px;
 }
 
 .modal{
     display:none;
     position:fixed;
     inset:0;
+    z-index:100;
     background:#17251dcc;
-    z-index:20;
-    padding:18px;
-    overflow:auto;
+    padding:20px;
+    overflow-y:auto;
 }
 
 .modal.open{
     display:flex;
+    align-items:center;
     justify-content:center;
-    align-items:flex-start;
 }
 
 .modal-box{
     background:white;
+    width:100%;
+    max-width:650px;
     border-radius:16px;
-    padding:25px;
-    width:min(650px,100%);
-    margin:25px auto;
-    box-shadow:0 20px 70px #0003;
+    padding:28px;
+    max-height:95vh;
+    overflow-y:auto;
 }
 
-.modal-box h2{margin-bottom:6px}
+.modal-box h2{
+    color:var(--green);
+    font-size:25px;
+    margin-bottom:8px;
+}
 
 .modal-box>p{
     color:var(--muted);
-    margin-bottom:18px;
     font-size:14px;
+    margin-bottom:18px;
 }
 
 .form-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:13px;
+    gap:14px;
 }
 
-label{
-    display:block;
-    color:#526357;
+.form-grid label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
     font-size:13px;
+    font-weight:700;
+    color:#435348;
 }
 
-input,textarea{
+.form-grid input,.form-grid textarea{
     width:100%;
-    margin-top:6px;
     padding:12px;
+    border:1px solid #dce4da;
     border-radius:8px;
-    border:1px solid #dce5da;
-    background:#fbfcfa;
-    color:var(--ink);
     font:inherit;
-    outline-color:var(--green2);
+    font-size:14px;
 }
 
-textarea{min-height:75px}
+.form-grid textarea{
+    min-height:90px;
+    resize:vertical;
+}
 
 .full{grid-column:1/-1}
 
 .form-actions{
     display:flex;
-    gap:10px;
     flex-wrap:wrap;
-    margin-top:18px;
+    gap:10px;
+    margin-top:20px;
 }
 
 #result{
     display:none;
+    padding:18px;
     margin-top:18px;
-    padding:15px;
-    border:1px solid #b8d5bc;
-    border-radius:9px;
-    background:#f0f7ef;
-    line-height:1.6;
+    background:#f1f6ef;
+    border-radius:10px;
+}
+
+#result h3{
+    color:var(--green);
+    margin-bottom:8px;
 }
 
 footer{
-    background:#eef2eb;
-    color:#718075;
+    background:#fff;
+    border-top:1px solid var(--line);
     text-align:center;
-    padding:25px;
-    font-size:12px;
+    padding:25px 20px;
+    color:var(--muted);
+    font-size:13px;
 }
 
 footer a{
     color:var(--green);
+    margin:0 8px;
     font-weight:700;
-    margin-left:12px;
 }
 
 @media(max-width:900px){
     .products{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .navlinks{display:none}
-    .hero-art{font-size:80px}
+    .nav{gap:12px;flex-wrap:wrap;padding:14px 18px}
+    .navlinks{
+        display:flex;
+        flex-wrap:wrap;
+        gap:12px;
+        margin-left:0;
+        font-size:12px;
+        order:3;
+        width:100%;
+    }
+    .search{
+        margin-left:auto;
+        max-width:220px;
+    }
 }
 
-@media(max-width:620px){
-    .nav{
-        padding:9px 15px;
-        gap:10px;
-        flex-wrap:wrap;
-        min-height:0;
-    }
-    .brand-label{font-size:15px}
-    .hero-logo{width:190px;height:190px}
-    .hero-inner{padding:27px 18px 30px}
-
-    .search{
-        order:3;
-        flex-basis:100%;
-        max-width:none;
-    }
-
-    .cartjump{
-        margin-left:auto;
-        padding:10px 13px;
-        font-size:12px;
-    }
-
-    .hero{
-        margin-top:15px;
-        padding:0 12px;
-    }
-
-    .hero-inner{padding:27px 23px}
-    .hero-art{font-size:54px;padding:0}
-    .hero p{font-size:13px}
-
-    .sectionhead{padding:0 14px}
-
-    .products{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:11px;
-        padding:10px 12px 25px;
-    }
-
-    .product img{height:145px}
-    .product-content{padding:11px 11px 5px}
+@media(max-width:650px){
+    .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-left:13px;padding-right:13px}
+    .product img{height:150px}
+    .product-content{padding:11px 10px 6px}
     .product h3{font-size:14px;min-height:38px}
     .price{font-size:16px}
-
-    .add{
-        font-size:12px;
-        padding:10px 5px;
-        margin:7px 10px 12px;
-        width:calc(100% - 20px);
-    }
-
-    .cart{
-        margin:0 12px 30px;
-        padding:17px;
-    }
-
-    .cart-row{
-        grid-template-columns:1fr auto;
-        gap:8px;
-    }
-
-    .qty{grid-column:1}
-    .line-price{grid-column:2;grid-row:1}
-
-    .remove{
-        grid-column:2;
-        grid-row:2;
-        justify-self:end;
-    }
-
+    .add{margin:8px 9px 12px;width:calc(100% - 18px);font-size:12px;padding:10px 5px}
+    .hero{padding:0 13px}
+    .hero-inner{padding:25px 16px 30px}
+    .hero-logo{width:190px;height:190px}
+    .sectionhead{padding:0 14px}
+    .cart{margin:0 12px 35px;padding:17px}
+    .cart-row{grid-template-columns:1fr auto;gap:8px}
+    .cart-row .line-price{grid-column:1}
+    .cart-row .remove{grid-column:2;grid-row:2}
     .form-grid{grid-template-columns:1fr}
     .full{grid-column:auto}
     .modal-box{padding:19px}
@@ -568,14 +528,16 @@ Natürlich gut. Einfach genießen. · ATOMSPHERE VEGGIES
 <header>
 <nav class="nav">
 
-<a class="brand" href="index.html" aria-label="ATOMSPHERE VEGGIES Startseite">
-    <span class="brand-label">ATOMSPHERE VEGGIES</span>
+<a class="brand" href="index.html" aria-label="ATOM Startseite">
+    <span class="brand-label">ATOM VEGGIES</span>
 </a>
 
 <div class="navlinks">
+    <a href="index.html">Startseite</a>
+    <a href="atom-veggies.html">Atom Veggies</a>
+    <a href="parken-in-wien.html">Parken in Wien</a>
     <a href="#produkte">Shop</a>
     <a href="#warenkorb">Warenkorb</a>
-    <a href="impressum.html">Impressum</a>
 </div>
 
 <div class="search">
@@ -770,17 +732,21 @@ onclick="document.getElementById('warenkorb').scrollIntoView({behavior:'smooth'}
 </div>
 
 <section class="cart" id="warenkorb">
-<h2>🛒 Dein Warenkorb</h2>
-<div id="cartItems" class="empty">Dein Warenkorb ist noch leer.</div>
+<h2>Dein Warenkorb</h2>
+<div id="cartItems">
+<p class="empty">Dein Warenkorb ist noch leer.</p>
+</div>
+
 <div class="total">
-<span>Gesamtbetrag</span>
+<span>Gesamtsumme</span>
 <span id="cartTotal">0,00 €</span>
 </div>
-<button class="checkout" id="checkoutButton"
-onclick="openCheckout()" disabled>
-Kostenpflichtig bestellen
+
+<button class="checkout" id="checkoutButton" type="button" onclick="openCheckout()" disabled>
+Zur Kasse
 </button>
-<p class="note">Du kannst Mengen ändern und Produkte entfernen. Bitte prüfe deine Angaben vor dem Absenden.</p>
+
+<p class="note">Die Bestellung wird nach dem Absenden an uns übermittelt. Eine Zahlungsbestätigung erfolgt nicht automatisch über diese Seite.</p>
 </section>
 
 <div class="modal" id="checkoutModal">
@@ -853,14 +819,15 @@ Abbrechen
 <iframe name="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
 
 <footer>
-© ATOMSPHERE VEGGIES
+© ATOM VEGGIES ·
+<a href="index.html">Startseite</a>
+<a href="parken-in-wien.html">Parken in Wien</a>
 <a href="impressum.html">Impressum</a>
 </footer>
 
 <script>
 "use strict";
 
-// BESTELL-ENDPUNKT – UNVERÄNDERT
 const ORDER_ENDPOINT =
 "https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
 
