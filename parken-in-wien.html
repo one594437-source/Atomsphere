@@ -8,37 +8,236 @@
 <title>Parken in Wien – ATOM Online-Kurs</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,sans-serif;background:#f5f8fb;color:#1b2b40;line-height:1.55}
-a{text-decoration:none;color:inherit}
-header{background:#fff;border-bottom:1px solid #e4eaf0;position:sticky;top:0;z-index:5}
-nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-weight:900;font-size:24px;letter-spacing:2px;color:#10233f}
-.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:700;color:#29425f}
-.wrap{max-width:1000px;margin:35px auto;padding:0 22px}
-.hero{background:#e8f1fa;padding:38px;border-radius:18px}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#27669e;font-weight:800}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.1;color:#10233f;margin:10px 0 15px}
-.lead{font-size:17px;color:#4e6278;max-width:720px}
-.layout{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;margin-top:22px;align-items:start}
-.panel{background:#fff;border:1px solid #e2e9f0;border-radius:15px;padding:25px}
-h2{font-size:23px;color:#10233f;margin-bottom:12px}
-ul{padding-left:20px;color:#52657a}
-li{margin:8px 0}
-.price{font-size:30px;font-weight:900;color:#1e5d94;margin:8px 0}
-button{border:0;border-radius:9px;padding:13px 18px;background:#1e5d94;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-input{width:100%;padding:11px;border:1px solid #d5e0ea;border-radius:8px;font:inherit;margin:5px 0 12px}
-.cartline{padding:12px 0;border-bottom:1px solid #e8edf2;display:flex;justify-content:space-between;gap:10px}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:850;margin:18px 0}
-.small{font-size:12px;color:#748398;margin-top:12px}
-.status{margin-top:15px;padding:12px;border-radius:8px;background:#eef5fb;color:#234b70;display:none}
-footer{text-align:center;padding:25px;color:#6b7b8d;font-size:13px}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-@media(max-width:760px){
-.layout{grid-template-columns:1fr}
-.hero{padding:25px}
-.wrap{margin:20px auto}
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #f5f8fb;
+  color: #1b2b40;
+  line-height: 1.55;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid #e4eaf0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #10233f;
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 700;
+  color: #29425f;
+}
+
+.links a:hover {
+  color: #1e5d94;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 22px;
+}
+
+.hero {
+  background: #e8f1fa;
+  padding: 38px;
+  border-radius: 18px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #27669e;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.1;
+  color: #10233f;
+  margin: 10px 0 15px;
+}
+
+.lead {
+  font-size: 17px;
+  color: #4e6278;
+  max-width: 720px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 22px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e2e9f0;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+h2 {
+  font-size: 23px;
+  color: #10233f;
+  margin-bottom: 12px;
+}
+
+ul {
+  padding-left: 20px;
+  color: #52657a;
+}
+
+li {
+  margin: 8px 0;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 900;
+  color: #1e5d94;
+  margin: 8px 0;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 18px;
+  background: #1e5d94;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #16466f;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d5e0ea;
+  border-radius: 8px;
+  font: inherit;
+  margin: 5px 0 12px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: #40546b;
+}
+
+.cartline {
+  padding: 12px 0;
+  border-bottom: 1px solid #e8edf2;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 850;
+  margin: 18px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: #748398;
+  margin-top: 12px;
+}
+
+.status {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef5fb;
+  color: #234b70;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #6b7b8d;
+  font-size: 13px;
+}
+
+footer a {
+  color: #10233f;
+  font-weight: bold;
+}
+
+@media(max-width:760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  .wrap {
+    margin: 20px auto;
+  }
+
+  nav {
+    padding: 14px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .links {
+    width: 100%;
+    gap: 14px;
+  }
 }
 </style>
 </head>
@@ -47,115 +246,189 @@ footer{text-align:center;padding:25px;color:#6b7b8d;font-size:13px}
 
 <header>
 <nav>
-<a class="brand" href="index.html">ATOM</a>
-<div class="links">
-<a href="index.html">Startseite</a>
-<a href="atom-veggies.html">Atom Veggies</a>
-<a href="parken-in-wien.html">Parken in Wien</a>
-</div>
+  <a class="brand" href="index.html">ATOM</a>
+
+  <div class="links">
+    <a href="index.html">Startseite</a>
+    <a href="atom-veggies.html">Atom Veggies</a>
+    <a href="parken-in-wien.html">Parken in Wien</a>
+  </div>
 </nav>
 </header>
 
 <main class="wrap">
 
 <section class="hero">
-<div class="eyebrow">ATOM ONLINE-KURS</div>
-<h1>Parken in Wien – wo darfst du parken und wo nicht?</h1>
-<p class="lead">
-Ein verständlicher Praxis-Leitfaden zu Kurzparkzonen, Parkpickerl,
-Geschäftsstraßen, Halte- und Parkverboten sowie häufigen Parkfallen
-in Wien. Der Kurs enthält keinen Quizteil.
-</p>
+  <div class="eyebrow">ATOM ONLINE-KURS</div>
+
+  <h1>Parken in Wien – wo darfst du parken und wo nicht?</h1>
+
+  <p class="lead">
+    Ein verständlicher Praxis-Leitfaden zu Kurzparkzonen,
+    Parkpickerl, Geschäftsstraßen, Halte- und Parkverboten
+    sowie häufigen Parkfallen in Wien.
+    Der Kurs enthält keinen Quizteil.
+  </p>
 </section>
 
 <div class="layout">
 
 <section class="panel">
-<h2>Was du im Kurs lernst</h2>
+  <h2>Was du im Kurs lernst</h2>
 
-<ul>
-<li>Wie die flächendeckende Kurzparkzone in Wien funktioniert.</li>
-<li>Worauf du bei Parkschein, Park-App und Parkpickerl achten musst.</li>
-<li>Welche Besonderheiten in Geschäftsstraßen gelten.</li>
-<li>Den Unterschied zwischen Halten und Parken.</li>
-<li>Typische Parkfallen: Kreuzungen, Schutzwege, Haltestellen,
-Einfahrten, Ladezonen, E-Ladeplätze, Zusatztafeln und temporäre Verbote.</li>
-<li>Wie du vor dem Weggehen deinen Parkplatz kontrollierst.</li>
-</ul>
+  <ul>
+    <li>Wie die flächendeckende Kurzparkzone in Wien funktioniert.</li>
+    <li>Worauf du bei Parkschein, Park-App und Parkpickerl achten musst.</li>
+    <li>Welche Besonderheiten in Geschäftsstraßen gelten.</li>
+    <li>Den Unterschied zwischen Halten und Parken.</li>
+    <li>
+      Typische Parkfallen: Kreuzungen, Schutzwege, Haltestellen,
+      Einfahrten, Ladezonen, E-Ladeplätze, Zusatztafeln und
+      temporäre Verbote.
+    </li>
+    <li>Wie du vor dem Weggehen deinen Parkplatz kontrollierst.</li>
+  </ul>
 
-<p class="small">
-Hinweis: Verkehrsregeln und örtliche Beschilderungen können sich ändern.
-Maßgeblich sind immer die aktuelle Beschilderung und die geltenden
-gesetzlichen Bestimmungen. Der Kurs ist eine praktische Orientierung
-und keine Rechtsberatung.
-</p>
+  <p class="small">
+    Hinweis: Verkehrsregeln und örtliche Beschilderungen können
+    sich ändern. Maßgeblich sind immer die aktuelle Beschilderung
+    und die geltenden gesetzlichen Bestimmungen. Der Kurs ist
+    eine praktische Orientierung und keine Rechtsberatung.
+  </p>
 </section>
 
 <aside class="panel">
 
-<h2>Online-Kurs bestellen</h2>
-<p>Digitaler Kurs als PDF</p>
+  <h2>Online-Kurs bestellen</h2>
 
-<div class="price" id="priceLabel">€ 29,90</div>
+  <p>Digitaler Kurs als PDF</p>
 
-<button type="button" id="addButton">In den Warenkorb</button>
+  <div class="price" id="priceLabel">€ 29,90</div>
 
-<div id="cart" style="display:none;margin-top:20px">
+  <button type="button" id="addButton">
+    In den Warenkorb
+  </button>
 
-<h2>Dein Warenkorb</h2>
+  <div id="cart" style="display:none;margin-top:20px">
 
-<div class="cartline">
-<strong>Parken in Wien – Online-Kurs (PDF)</strong>
-<span>€ 29,90</span>
-</div>
+    <h2>Dein Warenkorb</h2>
 
-<div class="total">
-<span>Gesamt</span>
-<span>€ 29,90</span>
-</div>
+    <div class="cartline">
+      <strong>Parken in Wien – Online-Kurs (PDF)</strong>
+      <span>€ 29,90</span>
+    </div>
 
-<form id="orderForm">
+    <div class="total">
+      <span>Gesamt</span>
+      <span>€ 29,90</span>
+    </div>
 
-<label for="firstName">Vorname *</label>
-<input id="firstName" name="firstName" required autocomplete="given-name">
+    <form id="checkoutForm">
 
-<label for="lastName">Nachname *</label>
-<input id="lastName" name="lastName" required autocomplete="family-name">
+      <label for="firstName">Vorname *</label>
+      <input
+        id="firstName"
+        name="firstName"
+        required
+        autocomplete="given-name"
+      >
 
-<label for="email">E-Mail-Adresse *</label>
-<input id="email" name="email" type="email" required autocomplete="email">
+      <label for="lastName">Nachname *</label>
+      <input
+        id="lastName"
+        name="lastName"
+        required
+        autocomplete="family-name"
+      >
 
-<label for="phone">Telefon (optional)</label>
-<input id="phone" name="phone" type="tel">
+      <label for="email">E-Mail-Adresse *</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+      >
 
-<label for="notes">Nachricht (optional)</label>
-<input id="notes" name="notes">
+      <label for="phone">Telefon (optional)</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+      >
 
-<button type="submit" id="submitButton">
-Bestellung verbindlich senden
-</button>
+      <label for="notes">Nachricht (optional)</label>
+      <input
+        id="notes"
+        name="notes"
+      >
 
-</form>
+      <input
+        type="hidden"
+        name="address"
+        value="Digitaler Kurs – keine Lieferadresse"
+      >
 
-<div class="status" id="status" role="status" aria-live="polite"></div>
+      <input
+        type="hidden"
+        name="postalCode"
+        value=""
+      >
 
-<p class="small">
-Mit dem Absenden wird eine Bestellanfrage an den bestehenden
-Google-Script-Endpunkt übermittelt. Diese Seite verarbeitet derzeit
-keine Online-Zahlung.
-</p>
+      <input
+        type="hidden"
+        name="city"
+        value=""
+      >
 
-</div>
+      <label style="position:absolute;left:-10000px" aria-hidden="true">
+        Website
+        <input
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+        >
+      </label>
+
+      <button
+        type="submit"
+        id="sendOrderButton"
+      >
+        Bestellung verbindlich senden
+      </button>
+
+    </form>
+
+    <div id="result" class="status">
+      <h3>Information zur Bestellung</h3>
+      <p id="orderStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="small">
+      Mit dem Absenden wird eine Bestellanfrage an den bestehenden
+      Google-Script-Endpunkt übermittelt. Diese Seite verarbeitet
+      derzeit keine Online-Zahlung. Die Anzeige des Versandstatus
+      ist noch keine Bestätigung des tatsächlichen Eingangs.
+    </p>
+
+  </div>
 </aside>
+
 </div>
 </main>
 
-<iframe name="order-frame" id="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
+<iframe
+  name="order-frame"
+  id="order-frame"
+  title="Bestellübermittlung"
+  style="display:none"
+></iframe>
 
 <footer>
-© ATOM ·
-<a href="index.html">Startseite</a> ·
-<a href="impressum.html">Impressum</a>
+  © ATOM ·
+  <a href="index.html">Startseite</a> ·
+  <a href="impressum.html">Impressum</a>
 </footer>
 
 <script>
@@ -166,6 +439,7 @@ const ORDER_ENDPOINT =
 "https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
 
 const COURSE_PRICE_EUR = 29.90;
+
 let added = false;
 
 const money = value => value.toLocaleString("de-AT", {
@@ -173,23 +447,37 @@ const money = value => value.toLocaleString("de-AT", {
   currency: "EUR"
 });
 
-document.getElementById("priceLabel").textContent = money(COURSE_PRICE_EUR);
-document.querySelector(".cartline span").textContent = money(COURSE_PRICE_EUR);
-document.querySelector(".total span:last-child").textContent = money(COURSE_PRICE_EUR);
+document.getElementById("priceLabel").textContent =
+  money(COURSE_PRICE_EUR);
 
+document.querySelector(".cartline span").textContent =
+  money(COURSE_PRICE_EUR);
+
+document.querySelector(".total span:last-child").textContent =
+  money(COURSE_PRICE_EUR);
+
+
+// Kurs in den Warenkorb legen
 document.getElementById("addButton").addEventListener("click", () => {
+
   added = true;
 
   document.getElementById("cart").style.display = "block";
-  document.getElementById("addButton").textContent = "Im Warenkorb";
+
+  document.getElementById("addButton").textContent =
+    "Im Warenkorb";
 
   document.getElementById("cart").scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
+
 });
 
-document.getElementById("orderForm").addEventListener("submit", function (e) {
+
+// Bestellung übermitteln
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+
   e.preventDefault();
 
   if (!added) {
@@ -211,22 +499,28 @@ document.getElementById("orderForm").addEventListener("submit", function (e) {
     lineTotal: COURSE_PRICE_EUR
   }];
 
-  // Gleiche Feldstruktur wie im Veggies-Shop.
-  // Für das digitale Produkt wird keine Postadresse benötigt.
+  const totalCents = items.reduce(
+    (sum, item) =>
+      sum + Math.round(item.lineTotal * 100),
+    0
+  );
+
+  // Gleiche Feldstruktur wie im funktionierenden Veggies-Shop.
   const payload = {
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
     email: formData.get("email"),
     phone: formData.get("phone") || "",
-    address: "Digitaler Kurs – keine Lieferadresse",
-    postalCode: "",
-    city: "",
-    notes: formData.get("notes") || "Bestellung Parken in Wien Online-Kurs",
-    website: "",
+    address: formData.get("address"),
+    postalCode: formData.get("postalCode"),
+    city: formData.get("city"),
+    notes: formData.get("notes") || "",
+    website: formData.get("website") || "",
     items: JSON.stringify(items),
-    total: COURSE_PRICE_EUR.toFixed(2)
+    total: (totalCents / 100).toFixed(2)
   };
 
+  // Verstecktes POST-Formular wie bei ATOM VEGGIES.
   const postForm = document.createElement("form");
 
   postForm.method = "POST";
@@ -235,6 +529,7 @@ document.getElementById("orderForm").addEventListener("submit", function (e) {
   postForm.style.display = "none";
 
   Object.entries(payload).forEach(([key, value]) => {
+
     const input = document.createElement("input");
 
     input.type = "hidden";
@@ -242,27 +537,37 @@ document.getElementById("orderForm").addEventListener("submit", function (e) {
     input.value = String(value ?? "");
 
     postForm.appendChild(input);
+
   });
 
   document.body.appendChild(postForm);
 
-  const button = document.getElementById("submitButton");
-  const status = document.getElementById("status");
+  const button = document.getElementById("sendOrderButton");
+  const result = document.getElementById("result");
+  const status = document.getElementById("orderStatus");
 
   button.disabled = true;
   button.textContent = "Bestellung wird übermittelt ...";
 
-  status.style.display = "block";
-  status.textContent =
-    "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach. Diese Anzeige bestätigt noch keinen Zahlungseingang.";
+  result.style.display = "block";
 
+  status.textContent =
+    "Die Übermittlung wurde gestartet. Bitte prüfe dein E-Mail-Postfach auf die Bestellbestätigung. Falls keine E-Mail eintrifft, kontaktiere bitte den Shop.";
+
+  form.style.display = "none";
+
+  // POST an denselben Google-Script-Endpunkt.
   postForm.submit();
 
   window.setTimeout(() => {
+
     postForm.remove();
+
     button.disabled = false;
     button.textContent = "Bestellung verbindlich senden";
+
   }, 5000);
+
 });
 </script>
 
