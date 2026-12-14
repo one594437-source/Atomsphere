@@ -191,7 +191,7 @@
       margin-bottom: 12px;
     }
 
-    /* REQUEST FORM */
+    /* REQUEST SECTION */
 
     .request-section {
       background: #eef5fc;
@@ -217,38 +217,6 @@
       text-align: center;
       color: #64758a;
       margin-bottom: 30px;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 17px 0 7px;
-      color: #26364a;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #d2deeb;
-      border-radius: 6px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #ffffff;
-      color: #26364a;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 2px solid #8bb9e5;
-      border-color: #398bd6;
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
     }
 
     .submit-button {
@@ -469,7 +437,7 @@
 
     </section>
 
-    <!-- REQUEST FORM -->
+    <!-- REQUEST SECTION - EMAIL ONLY -->
 
     <section id="request" class="request-section">
 
@@ -478,116 +446,18 @@
         <h2>Who Are You Looking For?</h2>
 
         <p>
-          Tell me what kind of person or connection you need.
-          I'll see what I can do for you.
+          Tell me who you need, what kind of person you are looking for,
+          and what connection could help you.
+          I'll check my personal network and see what I can do.
         </p>
 
-        <form
-          action="https://formsubmit.co/one594437@gmail.com"
-          method="POST"
+        <a
+          href="mailto:one594437@gmail.com?subject=Connection%20Request"
+          class="button submit-button"
+          style="display:block; text-align:center; text-decoration:none;"
         >
-
-          <input
-            type="hidden"
-            name="_subject"
-            value="New connection request - Atom Connecting People"
-          >
-
-          <input
-            type="hidden"
-            name="_template"
-            value="table"
-          >
-
-          <input
-            type="hidden"
-            name="_captcha"
-            value="true"
-          >
-
-          <label for="name">Your Name</label>
-
-          <input
-            type="text"
-            id="name"
-            name="Name"
-            placeholder="Enter your name"
-            required
-          >
-
-          <label for="email">Your Email Address</label>
-
-          <input
-            type="email"
-            id="email"
-            name="Email"
-            placeholder="Enter your email"
-            required
-          >
-
-          <label for="category">
-            What kind of person are you looking for?
-          </label>
-
-          <select
-            id="category"
-            name="Category"
-            required
-          >
-
-            <option value="">Choose a category</option>
-            <option>Business Contact</option>
-            <option>Professional / Expert</option>
-            <option>Job / Career Opportunity</option>
-            <option>Investor / Business Partner</option>
-            <option>Service Provider</option>
-            <option>Advice / Mentorship</option>
-            <option>Personal Connection</option>
-            <option>Other</option>
-
-          </select>
-
-          <label for="description">
-            Describe Who You Need
-          </label>
-
-          <textarea
-            id="description"
-            name="Description"
-            placeholder="Tell me what kind of person you are looking for, what experience or skills they should have, and why you need this connection..."
-            required
-          ></textarea>
-
-          <label for="location">
-            Preferred Location (Optional)
-          </label>
-
-          <input
-            type="text"
-            id="location"
-            name="Location"
-            placeholder="City, country, or anywhere"
-          >
-
-          <label for="extra">
-            Anything Else I Should Know? (Optional)
-          </label>
-
-          <textarea
-            id="extra"
-            name="Additional Information"
-            placeholder="Share any other details that might help me find the right person."
-            style="min-height:90px;"
-          ></textarea>
-
-          <button
-            type="submit"
-            class="button submit-button"
-          >
-            Send My Request
-          </button>
-
-        </form>
+          Send Me an Email
+        </a>
 
       </div>
 
