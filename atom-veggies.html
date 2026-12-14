@@ -4,122 +4,757 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10233f">
-<title>Parken in Wien – ATOM Online-Kurs</title>
+<meta name="theme-color" content="#f7f8f3">
+<title>Atom Veggies – Gemüse-Shop</title>
 
 <style>
+:root{
+    --green:#285b3b;
+    --green2:#3e7950;
+    --mint:#eaf2e8;
+    --cream:#f7f8f3;
+    --ink:#203126;
+    --muted:#718075;
+    --line:#e6ebe3;
+    --white:#fff;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,sans-serif;background:#f5f8fb;color:#203126;line-height:1.55}
-a{text-decoration:none;color:inherit}
-header{background:#fff;border-bottom:1px solid #e4eaf0;position:sticky;top:0;z-index:5}
-nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-weight:900;font-size:24px;letter-spacing:2px;color:#10233f}
-.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:700;color:#29425f}
-.wrap{max-width:1000px;margin:35px auto;padding:0 22px}
-.hero{background:#e8f1fa;padding:38px;border-radius:18px}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#27669e;font-weight:800}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.1;color:#10233f;margin:10px 0 15px}
-.lead{font-size:17px;color:#4e6278;max-width:720px}
-.layout{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;margin-top:22px;align-items:start}
-.panel{background:#fff;border:1px solid #e2e9f0;border-radius:15px;padding:25px}
-h2{font-size:23px;color:#10233f;margin-bottom:12px}
-ul{padding-left:20px;color:#52657a}
-li{margin:8px 0}
-.price{font-size:30px;font-weight:900;color:#1e5d94;margin:8px 0}
-button{border:0;border-radius:9px;padding:13px 18px;background:#1e5d94;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea{width:100%;padding:11px;border:1px solid #d5e0ea;border-radius:8px;font:inherit;margin:5px 0 12px}
-textarea{min-height:80px;resize:vertical}
-label{display:block;font-size:13px;font-weight:700;color:#435348}
-.cartline{padding:12px 0;border-bottom:1px solid #e8edf2;display:flex;justify-content:space-between;gap:10px}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:850;margin:18px 0}
-.small{font-size:12px;color:#748398;margin-top:12px}
-.status{margin-top:15px;padding:12px;border-radius:8px;background:#eef5fb;color:#234b70;display:none}
-footer{text-align:center;padding:25px;color:#6b7b8d;font-size:13px}
-footer a{color:#1e5d94;margin:0 8px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+
+body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Inter,Arial,sans-serif;
+    line-height:1.5;
+}
+
+a{color:inherit;text-decoration:none}
+
+.topbar{
+    background:var(--green);
+    color:white;
+    text-align:center;
+    padding:8px 14px;
+    font-size:12px;
+    letter-spacing:.3px;
+}
+
+header{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.nav{
+    max-width:1220px;
+    margin:auto;
+    padding:10px 22px;
+    display:flex;
+    align-items:center;
+    gap:26px;
+    min-height:88px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.brand-label{
+    font-size:17px;
+    font-weight:850;
+    letter-spacing:1.1px;
+    color:var(--green);
+}
+
+.navlinks{
+    display:flex;
+    gap:23px;
+    margin-left:20px;
+    font-size:14px;
+    color:#536457;
+}
+
+.navlinks a:hover{color:var(--green2)}
+
+.search{
+    margin-left:auto;
+    max-width:300px;
+    flex:1;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:11px 16px 11px 40px;
+    background:#fafbf8;
+    font-size:14px;
+    outline:none;
+}
+
+.search:before{
+    content:"⌕";
+    position:absolute;
+    left:15px;
+    top:6px;
+    font-size:23px;
+    color:#849287;
+}
+
+.cartjump{
+    border:0;
+    background:var(--green);
+    color:white;
+    border-radius:24px;
+    padding:11px 17px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.hero{
+    max-width:1220px;
+    margin:28px auto 22px;
+    padding:0 22px;
+}
+
+.hero-inner{
+    background:linear-gradient(110deg,#e7f0e3,#f3f5e9 62%,#e8efe2);
+    border-radius:20px;
+    padding:38px 28px 42px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    text-align:center;
+    overflow:hidden;
+}
+
+.hero-logo{
+    display:block;
+    width:260px;
+    height:260px;
+    object-fit:contain;
+    margin:0 auto 4px;
+}
+
+.hero-copy{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.hero-copy p{margin-left:auto;margin-right:auto}
+
+.eyebrow{
+    color:var(--green2);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.hero h1{
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.08;
+    max-width:560px;
+    color:#23442d;
+    letter-spacing:-1.3px;
+}
+
+.hero p{
+    color:#607365;
+    margin-top:14px;
+    max-width:510px;
+    font-size:15px;
+}
+
+.sectionhead{
+    max-width:1220px;
+    margin:34px auto 12px;
+    padding:0 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:16px;
+}
+
+.sectionhead h2{
+    font-size:25px;
+    letter-spacing:-.5px;
+}
+
+.sectionhead p{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+.count{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.products{
+    max-width:1220px;
+    margin:0 auto;
+    padding:12px 22px 34px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+}
+
+.product{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:15px;
+    overflow:hidden;
+    transition:transform .2s,box-shadow .2s;
+    position:relative;
+}
+
+.product:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px #243d2412;
+}
+
+.product-link{display:block}
+
+.product img{
+    width:100%;
+    height:205px;
+    object-fit:cover;
+    display:block;
+    background:#f0f3ed;
+}
+
+.product-content{padding:14px 15px 8px}
+
+.tag{
+    display:inline-block;
+    background:var(--mint);
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    padding:4px 8px;
+    border-radius:20px;
+    margin-bottom:8px;
+}
+
+.product h3{
+    font-size:16px;
+    line-height:1.3;
+    min-height:42px;
+    font-weight:750;
+}
+
+.product-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+}
+
+.price{
+    font-size:18px;
+    font-weight:850;
+    color:var(--green);
+}
+
+.unit{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:1px;
+}
+
+.add{
+    margin:8px 14px 15px;
+    width:calc(100% - 28px);
+    border:0;
+    border-radius:9px;
+    padding:11px 12px;
+    background:var(--green);
+    color:white;
+    font-weight:750;
+    cursor:pointer;
+    transition:background .2s;
+}
+
+.add:hover,.checkout:hover{background:#1d472d}
+
+.cart{
+    max-width:1176px;
+    margin:0 auto 48px;
+    padding:25px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    scroll-margin-top:100px;
+}
+
+.cart h2{
+    font-size:22px;
+    margin-bottom:14px;
+}
+
+.empty{
+    color:var(--muted);
+    padding:12px 0;
+}
+
+.cart-row{
+    display:grid;
+    grid-template-columns:1fr auto auto auto;
+    gap:14px;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.qty button,.remove,.secondary{
+    background:#f1f5ef;
+    color:var(--green);
+    border:1px solid #dce7da;
+    border-radius:7px;
+    padding:7px 10px;
+    cursor:pointer;
+}
+
+.remove{
+    color:#9a4c4c;
+    background:#fff8f6;
+    border-color:#f0dfda;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-size:20px;
+    font-weight:850;
+    margin:22px 0;
+}
+
+.checkout{
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:14px 22px;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.checkout:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.note{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:12px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:#17251dcc;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.modal.open{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:650px;
+    border-radius:16px;
+    padding:28px;
+    max-height:95vh;
+    overflow-y:auto;
+}
+
+.modal-box h2{
+    color:var(--green);
+    font-size:25px;
+    margin-bottom:8px;
+}
+
+.modal-box>p{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-grid label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-size:13px;
+    font-weight:700;
+    color:#435348;
+}
+
+.form-grid input,.form-grid textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #dce4da;
+    border-radius:8px;
+    font:inherit;
+    font-size:14px;
+}
+
+.form-grid textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
 .full{grid-column:1/-1}
-#result{display:none;margin-top:18px;padding:18px;background:#eef5fb;border-radius:10px}
-.secondary{background:#edf1f5;color:#29425f;margin-top:10px}
-@media(max-width:760px){
-.layout{grid-template-columns:1fr}
-.hero{padding:25px}
-.wrap{margin:20px auto}
-.form-grid{grid-template-columns:1fr}
-.full{grid-column:auto}
+
+.form-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+#result{
+    display:none;
+    padding:18px;
+    margin-top:18px;
+    background:#f1f6ef;
+    border-radius:10px;
+}
+
+#result h3{
+    color:var(--green);
+    margin-bottom:8px;
+}
+
+footer{
+    background:#fff;
+    border-top:1px solid var(--line);
+    text-align:center;
+    padding:25px 20px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+footer a{
+    color:var(--green);
+    margin:0 8px;
+    font-weight:700;
+}
+
+@media(max-width:900px){
+    .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .nav{gap:12px;flex-wrap:wrap;padding:14px 18px}
+    .navlinks{
+        display:flex;
+        flex-wrap:wrap;
+        gap:12px;
+        margin-left:0;
+        font-size:12px;
+        order:3;
+        width:100%;
+    }
+    .search{
+        margin-left:auto;
+        max-width:220px;
+    }
+}
+
+@media(max-width:650px){
+    .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-left:13px;padding-right:13px}
+    .product img{height:150px}
+    .product-content{padding:11px 10px 6px}
+    .product h3{font-size:14px;min-height:38px}
+    .price{font-size:16px}
+    .add{margin:8px 9px 12px;width:calc(100% - 18px);font-size:12px;padding:10px 5px}
+    .hero{padding:0 13px}
+    .hero-inner{padding:25px 16px 30px}
+    .hero-logo{width:190px;height:190px}
+    .sectionhead{padding:0 14px}
+    .cart{margin:0 12px 35px;padding:17px}
+    .cart-row{grid-template-columns:1fr auto;gap:8px}
+    .cart-row .line-price{grid-column:1}
+    .cart-row .remove{grid-column:2;grid-row:2}
+    .form-grid{grid-template-columns:1fr}
+    .full{grid-column:auto}
+    .modal-box{padding:19px}
+    .hero h1{font-size:30px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<nav>
-<a class="brand" href="index.html">ATOM</a>
-<div class="links">
-<a href="index.html">Startseite</a>
-<a href="atom-veggies.html">Atom Veggies</a>
-<a href="parken-in-wien.html">Parken in Wien</a>
+<div class="topbar">
+Natürlich gut. Einfach genießen. · ATOMSPHERE VEGGIES
 </div>
+
+<header>
+<nav class="nav">
+
+<a class="brand" href="index.html" aria-label="ATOM Startseite">
+    <span class="brand-label">ATOM VEGGIES</span>
+</a>
+
+<div class="navlinks">
+    <a href="index.html">Startseite</a>
+    <a href="atom-veggies.html">Atom Veggies</a>
+    <a href="parken-in-wien.html">Parken in Wien</a>
+    <a href="#produkte">Shop</a>
+    <a href="#warenkorb">Warenkorb</a>
+</div>
+
+<div class="search">
+    <input id="productSearch" type="search"
+    placeholder="Produkte suchen …"
+    aria-label="Produkte suchen">
+</div>
+
+<button class="cartjump" type="button"
+onclick="document.getElementById('warenkorb').scrollIntoView({behavior:'smooth'})">
+🛒 Warenkorb
+</button>
+
 </nav>
 </header>
 
-<main class="wrap">
-
 <section class="hero">
-<div class="eyebrow">ATOM ONLINE-KURS</div>
-<h1>Parken in Wien – wo darfst du parken und wo nicht?</h1>
-<p class="lead">
-Ein verständlicher Praxis-Leitfaden zu Kurzparkzonen, Parkpickerl,
-Geschäftsstraßen, Halte- und Parkverboten sowie häufigen Parkfallen
-in Wien. Der Kurs enthält keinen Quizteil.
-</p>
+<div class="hero-inner">
+    <img class="hero-logo" src="logo.png" alt="ATOMSPHERE Logo">
+    <div class="hero-copy">
+        <div class="eyebrow">ATOMSPHERE VEGGIES</div>
+        <h1>Gemüse. Natürlich vielseitig.</h1>
+        <p>Entdecke praktische Gemüseprodukte für deine Küche – von fein gemahlenen Pulvern bis zu aromatischen Flocken und Stücken.</p>
+    </div>
+</div>
 </section>
 
-<div class="layout">
+<div class="sectionhead" id="produkte">
+<div>
+    <h2>Unsere Produkte</h2>
+    <p>Entdecke deine neuen Küchenfavoriten.</p>
+</div>
+<span class="count" id="productCount">11 Produkte</span>
+</div>
 
-<section class="panel">
-<h2>Was du im Kurs lernst</h2>
-<ul>
-<li>Wie die flächendeckende Kurzparkzone in Wien funktioniert.</li>
-<li>Worauf du bei Parkschein, Park-App und Parkpickerl achten musst.</li>
-<li>Welche Besonderheiten in Geschäftsstraßen gelten.</li>
-<li>Den Unterschied zwischen Halten und Parken.</li>
-<li>Typische Parkfallen: Kreuzungen, Schutzwege, Haltestellen,
-Einfahrten, Ladezonen, E-Ladeplätze und Zusatztafeln.</li>
-<li>Wie du vor dem Weggehen deinen Parkplatz kontrollierst.</li>
-</ul>
+<div class="products" id="productGrid">
 
-<p class="small">
-Hinweis: Verkehrsregeln und örtliche Beschilderungen können sich ändern.
-Maßgeblich sind immer die aktuelle Beschilderung und die geltenden
-gesetzlichen Bestimmungen. Der Kurs ist eine praktische Orientierung
-und keine Rechtsberatung.
-</p>
-</section>
+<article class="product" data-name="spinatpulver">
+<a class="product-link" href="produkt.html?id=0">
+<img src="1.jpg" alt="Spinatpulver" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Spinatpulver</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(0)">In den Warenkorb</button>
+</article>
 
-<aside class="panel">
-<h2>Online-Kurs bestellen</h2>
-<p>Digitaler Kurs als PDF</p>
-<div class="price">29,90 €</div>
+<article class="product" data-name="rote rüben pulver">
+<a class="product-link" href="produkt.html?id=1">
+<img src="2.jpg" alt="Rote Rüben Pulver" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Rote Rüben Pulver</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(1)">In den Warenkorb</button>
+</article>
 
-<button type="button" id="addButton">In den Warenkorb</button>
+<article class="product" data-name="karottenpulver">
+<a class="product-link" href="produkt.html?id=2">
+<img src="3.jpg" alt="Karottenpulver" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Karottenpulver</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(2)">In den Warenkorb</button>
+</article>
 
-<div id="cart" style="display:none;margin-top:20px">
+<article class="product" data-name="zucchinischeiben">
+<a class="product-link" href="produkt.html?id=3">
+<img src="4.jpg" alt="Zucchinischeiben" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Zucchinischeiben</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(3)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="rote rüben flocken">
+<a class="product-link" href="produkt.html?id=4">
+<img src="5.jpg" alt="Rote Rüben Flocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Rote Rüben Flocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(4)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="suppengemüse würfel">
+<a class="product-link" href="produkt.html?id=5">
+<img src="6.jpg" alt="Suppengemüse Würfel" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Suppengemüse Würfel</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(5)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="grüne bohnen gemahlen">
+<a class="product-link" href="produkt.html?id=6">
+<img src="7.jpg" alt="Grüne Bohnen gemahlen" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Grüne Bohnen gemahlen</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(6)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="karottenstücke">
+<a class="product-link" href="produkt.html?id=7">
+<img src="8.jpg" alt="Karottenstücke" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Karottenstücke</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(7)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="kürbisflocken">
+<a class="product-link" href="produkt.html?id=8">
+<img src="9.jpg" alt="Kürbisflocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Kürbisflocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(8)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="weißkrautflocken">
+<a class="product-link" href="produkt.html?id=9">
+<img src="10.jpg" alt="Weißkrautflocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Weißkrautflocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(9)">In den Warenkorb</button>
+</article>
+
+<article class="product" data-name="buchweizenflocken">
+<a class="product-link" href="produkt.html?id=10">
+<img src="11.jpg" alt="Buchweizenflocken" loading="lazy">
+<div class="product-content">
+<span class="tag">ATOMSPHERE VEGGIES</span>
+<h3>Buchweizenflocken</h3>
+<div class="product-bottom">
+<div><div class="price">2,50 €</div><div class="unit">pro Packung</div></div>
+</div>
+</div>
+</a>
+<button class="add" type="button" onclick="addToCart(10)">In den Warenkorb</button>
+</article>
+
+</div>
+
+<section class="cart" id="warenkorb">
 <h2>Dein Warenkorb</h2>
-
-<div class="cartline">
-<strong>Parken in Wien – Online-Kurs (PDF)</strong>
-<span>29,90 €</span>
+<div id="cartItems">
+<p class="empty">Dein Warenkorb ist noch leer.</p>
 </div>
 
 <div class="total">
-<span>Gesamt</span>
-<span>29,90 €</span>
+<span>Gesamtsumme</span>
+<span id="cartTotal">0,00 €</span>
 </div>
 
-<form id="checkoutForm">
+<button class="checkout" id="checkoutButton" type="button" onclick="openCheckout()" disabled>
+Zur Kasse
+</button>
 
+<p class="note">Die Bestellung wird nach dem Absenden an uns übermittelt. Eine Zahlungsbestätigung erfolgt nicht automatisch über diese Seite.</p>
+</section>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+<h2>Bestellung abschließen</h2>
+<p>Bitte gib deine Kontaktdaten und Rechnungsadresse ein.</p>
+
+<form id="checkoutForm">
 <div class="form-grid">
 
 <label>Vorname *
@@ -156,52 +791,74 @@ und keine Rechtsberatung.
 
 </div>
 
-<!-- Verstecktes Spam-Schutzfeld wie im Veggies-Shop -->
 <label style="position:absolute;left:-10000px" aria-hidden="true">
 Website
 <input name="website" tabindex="-1" autocomplete="off">
 </label>
 
-<button type="submit" id="sendOrderButton">
+<div class="form-actions">
+<button class="checkout" type="submit" id="sendOrderButton">
 Bestellung verbindlich senden
 </button>
-
+<button class="secondary" type="button" onclick="closeCheckout()">
+Abbrechen
+</button>
+</div>
 </form>
 
 <div id="result">
 <h3>Bestellung</h3>
 <p id="orderStatus" role="status" aria-live="polite"></p>
-<button class="secondary" type="button" id="closeButton">Schließen</button>
+<div class="form-actions">
+<button class="secondary" type="button" onclick="closeCheckout()">Schließen</button>
+</div>
+</div>
+</div>
 </div>
 
-<p class="small">
-Die Bestellung wird an den bestehenden Google-Script-Endpunkt übermittelt.
-Eine Online-Zahlung wird auf dieser Seite nicht durchgeführt.
-</p>
-</div>
-</aside>
-</div>
-</main>
-
-<!-- Unsichtbares Zielfenster wie im Veggies-Shop -->
 <iframe name="order-frame" title="Bestellübermittlung" style="display:none"></iframe>
 
 <footer>
-© ATOM ·
+© ATOM VEGGIES ·
 <a href="index.html">Startseite</a>
-<a href="atom-veggies.html">Atom Veggies</a>
+<a href="parken-in-wien.html">Parken in Wien</a>
 <a href="impressum.html">Impressum</a>
 </footer>
 
 <script>
 "use strict";
 
-// Exakt derselbe Google-Script-Endpunkt wie bei ATOM VEGGIES.
 const ORDER_ENDPOINT =
 "https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
 
-const COURSE_PRICE_CENTS = 2990;
+const products = [
+    "Spinatpulver",
+    "Rote Rüben Pulver",
+    "Karottenpulver",
+    "Zucchinischeiben",
+    "Rote Rüben Flocken",
+    "Suppengemüse Würfel",
+    "Grüne Bohnen gemahlen",
+    "Karottenstücke",
+    "Kürbisflocken",
+    "Weißkrautflocken",
+    "Buchweizenflocken"
+];
+
+const unitPrice = 250;
 let cart = {};
+
+function loadCart() {
+    try {
+        cart = JSON.parse(localStorage.getItem("atomsphereCart") || "{}") || {};
+    } catch (error) {
+        cart = {};
+    }
+}
+
+function saveCart() {
+    localStorage.setItem("atomsphereCart", JSON.stringify(cart));
+}
 
 const money = cents =>
     (cents / 100).toLocaleString("de-AT", {
@@ -209,28 +866,111 @@ const money = cents =>
         currency: "EUR"
     });
 
-document.getElementById("addButton").addEventListener("click", function() {
-    cart.course = 1;
+function addToCart(i) {
+    cart[i] = (Number(cart[i]) || 0) + 1;
+    saveCart();
+    renderCart();
+}
 
-    document.getElementById("cart").style.display = "block";
-    this.textContent = "Im Warenkorb";
+function changeQty(i, delta) {
+    cart[i] = (Number(cart[i]) || 0) + delta;
 
-    document.getElementById("cart").scrollIntoView({
-        behavior: "smooth",
-        block: "center"
+    if (cart[i] <= 0) delete cart[i];
+
+    saveCart();
+    renderCart();
+}
+
+function renderCart() {
+    const entries = Object.entries(cart).filter(([i,q]) =>
+        products[Number(i)] && Number(q) > 0
+    );
+
+    const count = entries.reduce(
+        (sum,[,qty]) => sum + Number(qty), 0
+    );
+
+    const total = count * unitPrice;
+
+    document.getElementById("cartTotal").textContent = money(total);
+    document.getElementById("checkoutButton").disabled = count === 0;
+
+    const box = document.getElementById("cartItems");
+
+    if (!entries.length) {
+        box.className = "empty";
+        box.textContent = "Dein Warenkorb ist noch leer.";
+        return;
+    }
+
+    box.className = "";
+
+    box.innerHTML = entries.map(([i,qty]) => `
+        <div class="cart-row">
+            <strong>${escapeHtml(products[Number(i)])}</strong>
+
+            <div class="qty">
+                <button type="button"
+                onclick="changeQty(${Number(i)},-1)">−</button>
+
+                <span>${Number(qty)}</span>
+
+                <button type="button"
+                onclick="changeQty(${Number(i)},1)">+</button>
+            </div>
+
+            <strong class="line-price">
+                ${money(Number(qty) * unitPrice)}
+            </strong>
+
+            <button type="button" class="remove"
+            onclick="changeQty(${Number(i)},-${Number(qty)})">
+                Entfernen
+            </button>
+        </div>
+    `).join("");
+}
+
+function openCheckout() {
+    if (Object.keys(cart).length) {
+        document.getElementById("checkoutModal").classList.add("open");
+    }
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").classList.remove("open");
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+document.getElementById("productSearch").addEventListener("input", function() {
+    const query = this.value.trim().toLocaleLowerCase("de");
+    let shown = 0;
+
+    document.querySelectorAll(".product").forEach(card => {
+        const match = card.dataset.name.includes(query);
+        card.hidden = !match;
+
+        if (match) shown++;
     });
-});
 
-document.getElementById("closeButton").addEventListener("click", function() {
-    document.getElementById("result").style.display = "none";
-    document.getElementById("checkoutForm").style.display = "block";
+    document.getElementById("productCount").textContent =
+        shown + " Produkte";
 });
 
 document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    if (!cart.course) {
-        alert("Bitte lege den Kurs zuerst in den Warenkorb.");
+    if (!Object.keys(cart).length) {
+        alert("Dein Warenkorb ist leer. Bitte wähle zuerst Produkte aus.");
         return;
     }
 
@@ -240,21 +980,20 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
 
     const formData = new FormData(form);
 
-    // Gleiche Objektstruktur wie im Veggies-Shop.
-    const items = [{
-        name: "Parken in Wien – Online-Kurs (PDF)",
-        unit: "Digitaler Kurs",
-        quantity: 1,
-        unitPrice: COURSE_PRICE_CENTS / 100,
-        lineTotal: COURSE_PRICE_CENTS / 100
-    }];
+    const items = Object.entries(cart)
+        .filter(([i,q]) => products[Number(i)] && Number(q) > 0)
+        .map(([index,quantity]) => ({
+            name: products[Number(index)],
+            unit: "Packung",
+            quantity: Number(quantity),
+            unitPrice: unitPrice / 100,
+            lineTotal: (unitPrice * Number(quantity)) / 100
+        }));
 
     const totalCents = items.reduce(
-        (sum, item) => sum + Math.round(item.lineTotal * 100),
-        0
+        (sum,item) => sum + Math.round(item.lineTotal * 100), 0
     );
 
-    // Gleiche Feldnamen und gleiche Datenstruktur wie im Veggies-Shop.
     const payload = {
         firstName: formData.get("firstName"),
         lastName: formData.get("lastName"),
@@ -269,7 +1008,6 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
         total: (totalCents / 100).toFixed(2)
     };
 
-    // POST-Formular wie im funktionierenden Veggies-Shop.
     const postForm = document.createElement("form");
 
     postForm.method = "POST";
@@ -277,7 +1015,7 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     postForm.target = "order-frame";
     postForm.style.display = "none";
 
-    Object.entries(payload).forEach(([key, value]) => {
+    Object.entries(payload).forEach(([key,value]) => {
         const input = document.createElement("input");
 
         input.type = "hidden";
@@ -310,6 +1048,9 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
         button.textContent = "Bestellung verbindlich senden";
     }, 5000);
 });
+
+loadCart();
+renderCart();
 </script>
 
 </body>
