@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oferta – SPRAWY URZĘDOWE WIEN</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #222;
+    }
+
+    header {
+      background: #142b45;
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 27px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 9px 0 0;
+      color: #dce5ef;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #142b45;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.07);
+    }
+
+    .product img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e8edf2;
+    }
+
+    .details h2 {
+      margin-top: 5px;
+      font-size: 29px;
+      color: #142b45;
+    }
+
+    .description {
+      line-height: 1.7;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: bold;
+      color: #16834a;
+      margin: 22px 0;
+    }
+
+    .info {
+      background: #f0f4f8;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      background: #16834a;
+      color: white;
+      padding: 15px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #106b3b;
+    }
+
+    .notice {
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .product {
+        grid-template-columns: 1fr;
+      }
+
+      .product img {
+        height: 260px;
+      }
+
+      .details h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>SPRAWY URZĘDOWE WIEN</h1>
+  <p>Kursy online i prywatna pomoc administracyjna w Wiedniu</p>
+</header>
+
+<main class="container">
+
+  <a class="back" href="index.html#produkty">
+    ← Powrót do wszystkich ofert
+  </a>
+
+  <section class="product">
+    <div>
+      <img id="productImage" src="" alt="Oferta SPRAWY URZĘDOWE WIEN">
+    </div>
+
+    <div class="details">
+      <h2 id="productTitle">Ładowanie oferty...</h2>
+
+      <p class="description" id="productDescription"></p>
+
+      <div class="price" id="productPrice"></div>
+
+      <div class="info" id="productInfo"></div>
+
+      <button onclick="addToCart()">
+        Dodaj do koszyka
+      </button>
+
+      <p class="notice">
+        Oferujemy prywatną pomoc administracyjną i materiały edukacyjne.
+        Nie jesteśmy urzędem ani kancelarią prawną. Nie gwarantujemy
+        określonej decyzji urzędu. Zakres usługi jest opisany w ofercie.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © SPRAWY URZĘDOWE WIEN
+</footer>
+
+<script>
+const products = [
+  {
+    id: 0,
+    name: "Kurs meldunku w Wiedniu",
+    price: 20,
+    image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80",
+    description: "Praktyczny kurs online wyjaśniający, jak przygotować się do meldunku w Wiedniu. Dowiesz się, jakie informacje i dokumenty mogą być potrzebne oraz jak przejść przez podstawowe formalności.",
+    info: "Forma: kurs online<br>Cena: 20 €<br>Tematy: meldunek, dokumenty, przygotowanie do wizyty."
+  },
+  {
+    id: 1,
+    name: "Kurs MA35 – podstawy",
+    price: 30,
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80",
+    description: "Kurs wprowadzający do podstawowych spraw związanych z MA35 w Wiedniu. Poznasz ogólny przebieg formalności, sposób przygotowania dokumentów i podstawowe pojęcia.",
+    info: "Forma: kurs online<br>Cena: 30 €<br>Tematy: MA35, dokumenty, procedury i przygotowanie."
+  },
+  {
+    id: 2,
+    name: "Kurs dokumenty i formularze",
+    price: 20,
+    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80",
+    description: "Naucz się porządkować dokumenty i przygotowywać formularze do typowych spraw administracyjnych w Austrii.",
+    info: "Forma: kurs online<br>Cena: 20 €<br>Tematy: formularze, załączniki, dokumentacja."
+  },
+  {
+    id: 3,
+    name: "Kurs życie i formalności w Austrii",
+    price: 30,
+    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80",
+    description: "Praktyczne wprowadzenie do codziennych formalności w Austrii. Kurs pomaga zrozumieć podstawowe sprawy administracyjne i lepiej przygotować się do ich załatwiania.",
+    info: "Forma: kurs online<br>Cena: 30 €<br>Tematy: życie w Austrii, formalności, organizacja dokumentów."
+  },
+  {
+    id: 4,
+    name: "Kurs korespondencji urzędowej",
+    price: 20,
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+    description: "Dowiedz się, jak czytać pisma urzędowe, rozpoznawać ważne informacje i przygotowywać odpowiedzi oraz zapytania.",
+    info: "Forma: kurs online<br>Cena: 20 €<br>Tematy: pisma, odpowiedzi, korespondencja."
+  },
+  {
+    id: 5,
+    name: "Konsultacja administracyjna",
+    price: 30,
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80",
+    description: "Indywidualna konsultacja dotycząca organizacji spraw administracyjnych w Wiedniu. Omówimy Twoją sytuację i możliwe kolejne kroki.",
+    info: "Forma: konsultacja indywidualna<br>Cena: 30 €<br>Zakres i termin ustalane przed konsultacją."
+  },
+  {
+    id: 6,
+    name: "Pomoc w przygotowaniu dokumentów",
+    price: 30,
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80",
+    description: "Prywatna pomoc w uporządkowaniu dokumentów i przygotowaniu ich do wskazanej sprawy administracyjnej.",
+    info: "Forma: pomoc indywidualna<br>Cena: 30 €<br>Zakres pomocy ustalany przed rozpoczęciem usługi."
+  },
+  {
+    id: 7,
+    name: "Skomplikowane sprawy urzędowe",
+    price: 200,
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80",
+    description: "Rozszerzona konsultacja dotycząca bardziej złożonych spraw administracyjnych. Obejmuje analizę przedstawionych informacji i omówienie możliwych działań organizacyjnych.",
+    info: "Forma: konsultacja indywidualna<br>Cena: 200 € za godzinę<br>Termin i zakres ustalane przed rozpoczęciem."
+  }
+];
+
+const params = new URLSearchParams(window.location.search);
+const productId = Number(params.get("id"));
+const product = products.find(item => item.id === productId);
+
+if (product) {
+  document.getElementById("productTitle").textContent = product.name;
+  document.getElementById("productDescription").textContent = product.description;
+  document.getElementById("productPrice").textContent = product.price + " €";
+  document.getElementById("productImage").src = product.image;
+  document.getElementById("productInfo").innerHTML = product.info;
+} else {
+  document.getElementById("productTitle").textContent = "Nie znaleziono oferty";
+  document.getElementById("productDescription").textContent =
+    "Wybrana oferta nie istnieje. Wróć do strony głównej i wybierz produkt ponownie.";
+  document.getElementById("productPrice").textContent = "";
+  document.getElementById("productImage").style.display = "none";
+  document.getElementById("productInfo").innerHTML =
+    '<a href="index.html#produkty">Przejdź do wszystkich ofert</a>';
+}
+
+function addToCart() {
+  if (!product) {
+    alert("Nie znaleziono wybranej oferty.");
+    return;
+  }
+
+  let cart = [];
+
+  try {
+    cart = JSON.parse(localStorage.getItem("atomsphereCart")) || [];
+  } catch (error) {
+    cart = [];
+  }
+
+  const existing = cart.find(item => Number(item.id) === product.id);
+
+  if (existing) {
+    existing.quantity = (Number(existing.quantity) || 1) + 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    });
+  }
+
+  localStorage.setItem("atomsphereCart", JSON.stringify(cart));
+
+  alert("Dodano do koszyka: " + product.name);
+}
+</script>
+
+</body>
+</html>
+```
