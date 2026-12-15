@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;color:#14243a;background:#fff;line-height:1.55}
 a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e8edf3}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e8edf3;z-index:10}
 nav{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .brand{font-size:30px;font-weight:900;letter-spacing:3px;color:#10233f}
 .links{display:flex;gap:24px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#243b5a}
@@ -23,13 +23,17 @@ h1{font-size:clamp(42px,6vw,68px);line-height:1.02;color:#10233f}
 .cta{display:inline-block;margin-top:25px;padding:13px 22px;background:#1f5f9e;color:white;border-radius:9px;font-weight:750}
 .section{max-width:1080px;margin:auto;padding:58px 24px}
 .section h2{font-size:30px;color:#10233f;margin-bottom:12px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
-.card{padding:26px;border:1px solid #e2e9f1;border-radius:15px;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.card{padding:26px;border:1px solid #e2e9f1;border-radius:15px;background:#fff;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #10233f12}
 .card h3{font-size:21px;color:#10233f;margin-bottom:8px}
 .card p{color:#5b6d82}
 .card a{display:inline-block;margin-top:16px;color:#1f5f9e;font-weight:750}
 footer{text-align:center;background:#f2f5f8;padding:26px;color:#65758a;font-size:13px}
 footer a{margin:0 8px;color:#1f5f9e}
+@media(max-width:850px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:700px){
 .hero-inner{grid-template-columns:1fr;gap:30px}
 .photo{max-width:320px}
@@ -38,10 +42,12 @@ footer a{margin:0 8px;color:#1f5f9e}
 .section{padding:42px 18px}
 nav{padding:14px 18px}
 .links{gap:14px;font-size:13px}
+.brand{font-size:26px}
 }
 </style>
 </head>
 <body>
+
 <header>
 <nav>
 <a class="brand" href="index.html">ATOM</a>
@@ -49,6 +55,7 @@ nav{padding:14px 18px}
 <a href="index.html">Startseite</a>
 <a href="atom-veggies.html">Atom Veggies</a>
 <a href="parken-in-wien.html">Parken in Wien</a>
+<a href="sprawy-urzedowe-wien.html">Sprawy Urzędowe Wien</a>
 </div>
 </nav>
 </header>
@@ -69,21 +76,35 @@ nav{padding:14px 18px}
 <section class="section">
 <h2>Entdecke ATOM</h2>
 <p>Wähle den Bereich, den du besuchen möchtest.</p>
+
 <div class="cards">
+
 <article class="card">
 <h3>Atom Veggies</h3>
 <p>Entdecke Gemüseprodukte und bestelle bequem über den Online-Shop.</p>
 <a href="atom-veggies.html">Zum Veggie-Shop →</a>
 </article>
+
 <article class="card">
 <h3>Parken in Wien</h3>
 <p>Der praktische Online-Kurs mit wichtigen Regeln und typischen Parkfallen in Wien.</p>
 <a href="parken-in-wien.html">Zum Online-Kurs →</a>
 </article>
+
+<article class="card">
+<h3>Sprawy Urzędowe Wien</h3>
+<p>Polnischsprachige Online-Kurse und private Hilfe bei österreichischen Behördenangelegenheiten.</p>
+<a href="sprawy-urzedowe-wien.html">Zur Website →</a>
+</article>
+
 </div>
 </section>
 </main>
 
-<footer>© ATOM · <a href="impressum.html">Impressum</a></footer>
+<footer>
+© ATOM ·
+<a href="impressum.html">Impressum</a>
+</footer>
+
 </body>
 </html>
